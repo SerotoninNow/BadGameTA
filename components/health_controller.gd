@@ -26,12 +26,14 @@ func _ready():
 	_init_health_bar()
 
 func _init_health_bar():
-	if health_bar:
+	if health_bar and Const.HAZARDS_ENABLED:
 		hp_bar = health_bar.instantiate()
 		hp_bar.init_hud(self)
 		add_child(hp_bar)
 
 func change_hp(value, from = ""):
+	if value < 0 and not Const.HAZARDS_ENABLED:
+		return
 	var new_hp = hp + value
 	if immortal and new_hp < hp:
 		return

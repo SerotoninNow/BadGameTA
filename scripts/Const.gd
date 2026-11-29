@@ -1,5 +1,8 @@
 class_name Const extends Node
 
+## Set to true to bring back hazards: damage, falling, the health bar and the tiles in the "ravines" layer.
+const HAZARDS_ENABLED := false
+
 const LANGUAGES: Array = [
 	"en",
 	"it"

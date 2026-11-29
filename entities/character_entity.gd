@@ -86,6 +86,8 @@ func _update_animation():
 
 ##internal - Checks if the entity is inside an area that it is considered a falling zone.
 func _check_falling():
+	if not Const.HAZARDS_ENABLED:
+		return
 	if not is_falling and not fall_detector.is_colliding():
 		safe_position = global_position
 	if not is_falling and fall_detector.is_colliding() and on_fall:

@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://bybfkbp6hi8r0" path="res://components/transfer.tscn" id="5_ygy3h"]
 [ext_resource type="Script" uid="uid://bgm8n3pwwbymt" path="res://scripts/interaction_area.gd" id="5_yy2wo"]
 [ext_resource type="Script" uid="uid://cmc5vhgmy6nat" path="res://scripts/state_machine/states/state_interact.gd" id="7_akxd2"]
-[ext_resource type="PackedScene" uid="uid://vju64cd63eqd" path="res://scenes/props/trap.tscn" id="7_ygy3h"]
 [ext_resource type="Script" uid="uid://qawe0cujhuns" path="res://scripts/Direction.gd" id="9_6gsca"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4uq14"]
@@ -69,27 +68,6 @@ action_trigger = "interact"
 one_shot = false
 on_completion = [NodePath("../../down")]
 metadata/_custom_type_script = "uid://cmc5vhgmy6nat"
-
-[node name="Trap" parent="Props" index="4" instance=ExtResource("7_ygy3h")]
-position = Vector2(224, 160)
-
-[node name="Trap2" parent="Props" index="5" instance=ExtResource("7_ygy3h")]
-position = Vector2(272, 160)
-
-[node name="Trap3" parent="Props" index="6" instance=ExtResource("7_ygy3h")]
-position = Vector2(320, 160)
-
-[node name="Trap4" parent="Props" index="7" instance=ExtResource("7_ygy3h")]
-position = Vector2(368, 160)
-
-[node name="Trap5" parent="Props" index="8" instance=ExtResource("7_ygy3h")]
-position = Vector2(80, 160)
-
-[node name="Trap6" parent="Props" index="9" instance=ExtResource("7_ygy3h")]
-position = Vector2(128, 160)
-
-[node name="Trap7" parent="Props" index="10" instance=ExtResource("7_ygy3h")]
-position = Vector2(176, 160)
 
 [node name="P1" parent="Entities" index="0"]
 position = Vector2(224, 304)

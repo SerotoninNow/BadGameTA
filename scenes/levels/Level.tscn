@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dte41yq56gi4u" path="res://scenes/levels/level.gd" id="1_cq0rv"]
 [ext_resource type="PackedScene" uid="uid://8vwu5i52l856" path="res://scenes/system/game_camera.tscn" id="2_d25mt"]
 [ext_resource type="TileSet" uid="uid://bqgpil207dwjc" path="res://tilesets/tileset_01.tres" id="3_r7s3x"]
+[ext_resource type="Script" path="res://scripts/hazard_layer.gd" id="hazard_layer"]
 [ext_resource type="Script" uid="uid://c7b1xfu55p5mn" path="res://scripts/tilemap_navigation.gd" id="4_6158f"]
 [ext_resource type="PackedScene" uid="uid://bjahstm66rjpf" path="res://entities/player/player_instantiator.tscn" id="7_a3ws7"]
 
@@ -27,8 +28,9 @@ tile_set = ExtResource("3_r7s3x")
 script = ExtResource("4_6158f")
 metadata/_edit_lock_ = true
 
-[node name="water" type="TileMapLayer" parent="Layers"]
+[node name="ravines" type="TileMapLayer" parent="Layers"]
 tile_set = ExtResource("3_r7s3x")
+script = ExtResource("hazard_layer")
 metadata/_edit_lock_ = true
 
 [node name="terrain2" type="TileMapLayer" parent="Layers"]

@@ -20,12 +20,7 @@
 [ext_resource type="Script" uid="uid://cwq4nm0vsv1l5" path="res://scripts/state_machine/states/state_dialogue.gd" id="11_yfo47"]
 [ext_resource type="Resource" uid="uid://7lmdmiq2ytyf" path="res://dialogues/start.dialogue" id="12_k1igu"]
 [ext_resource type="PackedScene" uid="uid://bybfkbp6hi8r0" path="res://components/transfer.tscn" id="13_q0u2y"]
-[ext_resource type="PackedScene" uid="uid://2c84y1k62jlc" path="res://entities/enemies/enemy.tscn" id="13_wnv1r"]
-[ext_resource type="Script" uid="uid://ddifg1cabao3g" path="res://scripts/state_machine/states/state_idle.gd" id="15_cgx8t"]
-[ext_resource type="Script" uid="uid://dd2m5xedjwd4m" path="res://scripts/state_machine/states/state_callable.gd" id="15_yfo47"]
-[ext_resource type="Script" uid="uid://cssu1tiytd4ep" path="res://scripts/state_machine/states/state_wander.gd" id="16_yfo47"]
 [ext_resource type="Script" uid="uid://ckva818l0y2ht" path="res://scripts/state_machine/states/state_path.gd" id="17_k1igu"]
-[ext_resource type="Script" uid="uid://blcymmqc06vw2" path="res://scripts/state_machine/states/state_navigation.gd" id="18_cgx8t"]
 [ext_resource type="Script" uid="uid://qa3ikcf8scy7" path="res://scripts/state_machine/states/state_face.gd" id="18_nowak"]
 [ext_resource type="Script" uid="uid://c6r5xohr5314y" path="res://components/target_manager.gd" id="27_dln11"]
 [ext_resource type="Script" uid="uid://qawe0cujhuns" path="res://scripts/Direction.gd" id="29_dddes"]
@@ -527,25 +522,10 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_5orbm"]
 radius = 28.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rqqvt"]
-radius = 78.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_tl0j8"]
-radius = 172.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_dln11"]
-radius = 24.0
-
 [sub_resource type="Resource" id="Resource_nowak"]
 script = ExtResource("29_dddes")
 direction = 0
 metadata/_custom_type_script = ExtResource("29_dddes")
-
-[sub_resource type="Curve2D" id="Curve2D_dddes"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 320, 128, 0, 0, 0, 0, 800, 128, 0, 0, 0, 0, 800, 384, 0, 0, 0, 0, 320, 384)
-}
-point_count = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tl0j8"]
 
@@ -667,124 +647,6 @@ on_completion = [NodePath("../interact")]
 script = ExtResource("27_dln11")
 target_player_id = 1
 
-[node name="Enemy1" parent="Entities" index="2" instance=ExtResource("13_wnv1r")]
-position = Vector2(320, 129)
-wall_min_slide_angle = 0.261799
-
-[node name="TargetDetectionArea" type="Area2D" parent="Entities/Enemy1" index="9"]
-z_index = -1
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("6_js8n1")
-metadata/_custom_type_script = "uid://bgm8n3pwwbymt"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Enemy1/TargetDetectionArea" index="0"]
-shape = SubResource("CircleShape2D_rqqvt")
-debug_color = Color(0.92459, 0.233751, 0.371876, 0.42)
-
-[node name="FollowingArea" type="Area2D" parent="Entities/Enemy1" index="10"]
-z_index = -1
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("6_js8n1")
-metadata/_custom_type_script = "uid://bgm8n3pwwbymt"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Enemy1/FollowingArea" index="0"]
-shape = SubResource("CircleShape2D_tl0j8")
-debug_color = Color(0.625727, 0.514428, 0.380604, 0.42)
-
-[node name="TargetReachedArea" type="Area2D" parent="Entities/Enemy1" index="11"]
-z_index = -1
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("6_js8n1")
-metadata/_custom_type_script = "uid://bgm8n3pwwbymt"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Enemy1/TargetReachedArea" index="0"]
-shape = SubResource("CircleShape2D_dln11")
-
-[node name="ActionStates" type="Node" parent="Entities/Enemy1" index="14" node_paths=PackedStringArray("current_state")]
-script = ExtResource("7_7ld0m")
-current_state = NodePath("path")
-metadata/_custom_type_script = "uid://dp66ice2hhj8n"
-
-[node name="death" type="Node" parent="Entities/Enemy1/ActionStates" index="0" node_paths=PackedStringArray("node")]
-script = ExtResource("15_yfo47")
-node = NodePath("../..")
-method_name = "queue_free"
-send_statemachine_params = false
-metadata/_custom_type_script = "uid://dd2m5xedjwd4m"
-
-[node name="idle" type="Node" parent="Entities/Enemy1/ActionStates" index="1"]
-script = ExtResource("15_cgx8t")
-
-[node name="wander" type="Node" parent="Entities/Enemy1/ActionStates" index="2"]
-script = ExtResource("16_yfo47")
-wander_time_range = Vector2(1, 2)
-
-[node name="follow" type="Node" parent="Entities/Enemy1/ActionStates" index="3" node_paths=PackedStringArray("navigation_agent", "target_manager")]
-script = ExtResource("18_cgx8t")
-navigation_agent = NodePath("../../NavigationAgent2D")
-target_manager = NodePath("../../TargetManager")
-
-[node name="start_wander" type="Node" parent="Entities/Enemy1/ActionStates/follow" index="0" node_paths=PackedStringArray("interaction_area", "on_completion")]
-script = ExtResource("8_wnv1r")
-interaction_area = NodePath("../../../TargetReachedArea")
-one_shot = false
-on_completion = [NodePath("../../wander")]
-metadata/_custom_type_script = "uid://cmc5vhgmy6nat"
-
-[node name="start_path" type="Node" parent="Entities/Enemy1/ActionStates/follow" index="1" node_paths=PackedStringArray("interaction_area", "on_leaving")]
-script = ExtResource("8_wnv1r")
-interaction_area = NodePath("../../../FollowingArea")
-on_leaving = [NodePath("../../path")]
-one_shot = false
-metadata/_custom_type_script = "uid://cmc5vhgmy6nat"
-
-[node name="+speed" type="Node" parent="Entities/Enemy1/ActionStates/follow" index="2"]
-script = ExtResource("10_cgx8t")
-state_machine_key = "entity"
-on_enter = Dictionary[String, Variant]({
-"speed_multiplier": 1.25
-})
-on_exit = Dictionary[String, Variant]({
-"speed_multiplier": 1.0
-})
-metadata/_custom_type_script = "uid://di3e8lyqvjft4"
-
-[node name="path" type="Node" parent="Entities/Enemy1/ActionStates" index="4" node_paths=PackedStringArray("path")]
-script = ExtResource("17_k1igu")
-path = NodePath("../../../../Events/enemy_path")
-
-[node name="start_follow" type="Node" parent="Entities/Enemy1/ActionStates/path" index="0" node_paths=PackedStringArray("interaction_area", "on_completion")]
-script = ExtResource("8_wnv1r")
-interaction_area = NodePath("../../../TargetDetectionArea")
-one_shot = false
-check = 12
-on_completion = [NodePath("../../follow")]
-metadata/_custom_type_script = "uid://cmc5vhgmy6nat"
-
-[node name="+friction" type="Node" parent="Entities/Enemy1/ActionStates/path" index="1"]
-script = ExtResource("10_cgx8t")
-state_machine_key = "entity"
-on_enter = Dictionary[String, Variant]({
-"friction_multiplier": 6.0
-})
-on_exit = Dictionary[String, Variant]({
-"friction_multiplier": 1.0
-})
-metadata/_custom_type_script = "uid://di3e8lyqvjft4"
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Entities/Enemy1" index="15"]
-path_postprocessing = 1
-
-[node name="TargetManager" type="Node2D" parent="Entities/Enemy1" index="16"]
-script = ExtResource("27_dln11")
-target_player_id = 1
-
 [node name="Transfer_West" parent="Transfers" index="0" instance=ExtResource("13_q0u2y")]
 position = Vector2(-80, 192)
 rotation = 1.5708
@@ -797,10 +659,6 @@ position = Vector2(1296, 8)
 level_path = "uid://cpbp3ry6upm5f"
 destination_name = "Transfer_South"
 direction = SubResource("Resource_nowak")
-
-[node name="enemy_path" type="Path2D" parent="Events" index="0"]
-position = Vector2(0, 24)
-curve = SubResource("Curve2D_dddes")
 
 [node name="exit-door" type="Node" parent="Events" index="1"]
 

@@ -24,8 +24,6 @@ func _unhandled_key_input(event: InputEvent):
 				_reset_player_velocity()
 			KEY_3:
 				_restore_player_health()
-			KEY_5:
-				_stop_all_enemies()
 
 ## Disables/enables players CollisionShape2D, allowing them to pass through anything.
 func _set_player_ghost():
@@ -48,12 +46,3 @@ func _restore_player_health():
 func _reset_player_velocity():
 	for player in Globals.get_players():
 		player.velocity = Vector2.ZERO
-
-## Disables/enables the process of all enemies in the scene.
-func _stop_all_enemies():
-	var enemies = get_tree().get_nodes_in_group(Const.GROUP.ENEMY)
-	for enemy in enemies:
-		if enemy.process_mode == Node.PROCESS_MODE_DISABLED:
-			enemy.process_mode = Node.PROCESS_MODE_INHERIT
-		else:
-			enemy.process_mode = Node.PROCESS_MODE_DISABLED

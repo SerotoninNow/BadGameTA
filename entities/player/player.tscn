@@ -3,11 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://d2nwo602rnihe" path="res://entities/entity.tscn" id="1_fnaeb"]
 [ext_resource type="PackedScene" uid="uid://ry5d5tfsku2i" path="res://scenes/hud/player_hud.tscn" id="2_kl4cw"]
 [ext_resource type="Script" uid="uid://ngyk1y3ddxjb" path="res://entities/player/player_entity.gd" id="2_x37y0"]
-[ext_resource type="Resource" uid="uid://bwwneuh3ges0r" path="res://items/weapons/sword_1.tres" id="3_3wlsy"]
 [ext_resource type="Script" uid="uid://dp66ice2hhj8n" path="res://scripts/state_machine/state_machine.gd" id="3_xnu42"]
 [ext_resource type="Script" uid="uid://qawe0cujhuns" path="res://scripts/Direction.gd" id="3_yqrof"]
 [ext_resource type="Shader" uid="uid://blugt5j7e8tag" path="res://shaders/flash.gdshader" id="4_8hp4k"]
-[ext_resource type="Script" uid="uid://b3ctbvwsexswi" path="res://scripts/state_machine/states/state_input_listener.gd" id="4_b1v48"]
 [ext_resource type="Script" uid="uid://igey4j36or78" path="res://components/health_controller.gd" id="5_gx6sm"]
 [ext_resource type="Texture2D" uid="uid://2us16ikdxggi" path="res://entities/player/chara-hero.png" id="6_afbqv"]
 [ext_resource type="PackedScene" uid="uid://bvi5a0lq3brjw" path="res://particles/smoke_particles.tscn" id="6_dxaj8"]
@@ -15,7 +13,6 @@
 [ext_resource type="Script" uid="uid://di3e8lyqvjft4" path="res://scripts/state_machine/states/state_props_setter.gd" id="9_fvq3l"]
 [ext_resource type="Script" uid="uid://btmy7sadqiuav" path="res://scripts/state_machine/states/state_animation.gd" id="9_p7spi"]
 [ext_resource type="Script" uid="uid://cmtmlyugkdwuh" path="res://scripts/state_machine/states/state_input_move.gd" id="11_we0b7"]
-[ext_resource type="Script" uid="uid://dlqmc36quropm" path="res://scripts/state_machine/input_data.gd" id="12_b2kln"]
 [ext_resource type="Script" uid="uid://b4jgftt0t4d1e" path="res://scripts/state_machine/states/state_impulse.gd" id="12_m3ydn"]
 [ext_resource type="Script" uid="uid://dd2m5xedjwd4m" path="res://scripts/state_machine/states/state_callable.gd" id="14_gx6sm"]
 [ext_resource type="PackedScene" uid="uid://05uhe60taf6a" path="res://components/inventory.tscn" id="15_gx6sm"]
@@ -239,7 +236,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3wlsy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"attack-down",
 "speed": 5.0
 }, {
@@ -253,7 +250,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mtric")
 }],
-"loop": true,
+"loop": 1,
 "name": &"attack-left",
 "speed": 5.0
 }, {
@@ -267,7 +264,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ghoj8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"attack-right",
 "speed": 5.0
 }, {
@@ -281,7 +278,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wuv6x")
 }],
-"loop": true,
+"loop": 1,
 "name": &"attack-up",
 "speed": 5.0
 }, {
@@ -289,7 +286,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qpopc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hurt-down",
 "speed": 5.0
 }, {
@@ -297,7 +294,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wq0jh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hurt-left",
 "speed": 5.0
 }, {
@@ -305,7 +302,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gt4e4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hurt-right",
 "speed": 5.0
 }, {
@@ -313,7 +310,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_24ehl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hurt-up",
 "speed": 5.0
 }, {
@@ -324,7 +321,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8e6up")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle-down",
 "speed": 5.0
 }, {
@@ -335,7 +332,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_64wqr")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle-left",
 "speed": 5.0
 }, {
@@ -346,7 +343,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5uqfi")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle-right",
 "speed": 5.0
 }, {
@@ -357,7 +354,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_h6hm5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle-up",
 "speed": 5.0
 }, {
@@ -371,7 +368,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_og5nk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run-down",
 "speed": 5.0
 }, {
@@ -385,7 +382,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1mbv1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run-left",
 "speed": 5.0
 }, {
@@ -399,7 +396,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p4mmg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run-right",
 "speed": 5.0
 }, {
@@ -413,7 +410,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lt6c7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run-up",
 "speed": 5.0
 }, {
@@ -427,7 +424,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tgfo6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk-down",
 "speed": 5.0
 }, {
@@ -441,7 +438,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_x6yum")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk-left",
 "speed": 5.0
 }, {
@@ -455,7 +452,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fel0r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk-right",
 "speed": 5.0
 }, {
@@ -469,34 +466,20 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_amlm5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk-up",
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_we0b7"]
-script = ExtResource("12_b2kln")
-action = "attack"
-function_name = "attack"
-metadata/_custom_type_script = "uid://dlqmc36quropm"
-
-[sub_resource type="Resource" id="Resource_mtric"]
-script = ExtResource("12_b2kln")
-action = "jump"
-function_name = "jump"
-metadata/_custom_type_script = "uid://dlqmc36quropm"
-
-[node name="Player" unique_id=445539203 node_paths=PackedStringArray("on_transfer_start", "on_transfer_end", "health_controller", "inventory", "running_particles", "on_attack", "on_fall") groups=["player", "save"] instance=ExtResource("1_fnaeb")]
+[node name="Player" unique_id=445539203 node_paths=PackedStringArray("on_transfer_start", "on_transfer_end", "health_controller", "inventory", "running_particles", "on_fall") groups=["player", "save"] instance=ExtResource("1_fnaeb")]
 y_sort_enabled = false
 script = ExtResource("2_x37y0")
 on_transfer_start = NodePath("StateMachine/auto")
 on_transfer_end = NodePath("StateMachine/move")
 health_controller = NodePath("HealthController")
 inventory = NodePath("Inventory")
-weapon = ExtResource("3_3wlsy")
 initial_facing = SubResource("Resource_3wlsy")
 running_particles = NodePath("SmokeParticles")
-on_attack = NodePath("StateMachine/attack")
 on_fall = NodePath("StateMachine/fall")
 
 [node name="SmokeParticles" parent="." index="2" unique_id=1354660529 instance=ExtResource("6_dxaj8")]
@@ -534,47 +517,6 @@ current_state = NodePath("move")
 
 [node name="move" type="Node" parent="StateMachine" index="0" unique_id=1391509646]
 script = ExtResource("11_we0b7")
-
-[node name="input_actions" type="Node" parent="StateMachine/move" index="0" unique_id=1239390229 node_paths=PackedStringArray("node_ref")]
-script = ExtResource("4_b1v48")
-node_ref = NodePath("../../..")
-input_actions = Array[ExtResource("12_b2kln")]([SubResource("Resource_we0b7"), SubResource("Resource_mtric")])
-
-[node name="attack" type="Node" parent="StateMachine" index="1" unique_id=2060421400 node_paths=PackedStringArray("on_completion")]
-script = ExtResource("12_m3ydn")
-on_completion = [NodePath("../move")]
-delay_completion = Vector2(0.2, 0.2)
-
-[node name="is_attacking" type="Node" parent="StateMachine/attack" index="0" unique_id=1051877721 node_paths=PackedStringArray("node")]
-script = ExtResource("9_fvq3l")
-node = NodePath("../../..")
-on_enter = Dictionary[String, Variant]({
-"is_attacking": true
-})
-on_exit = Dictionary[String, Variant]({
-"is_attacking": false
-})
-
-[node name="set_immortal" type="Node" parent="StateMachine/attack" index="1" unique_id=1396335473 node_paths=PackedStringArray("node")]
-script = ExtResource("9_fvq3l")
-node = NodePath("../../../HealthController")
-on_enter = Dictionary[String, Variant]({
-"immortal": true
-})
-on_exit = Dictionary[String, Variant]({
-"immortal": false
-})
-
-[node name="enable_hitbox" type="Node" parent="StateMachine/attack" index="2" unique_id=2088863622 node_paths=PackedStringArray("node")]
-script = ExtResource("9_fvq3l")
-node = NodePath("../../../HitBox/CollisionShape2D")
-on_enter = Dictionary[String, Variant]({
-"disabled": false
-})
-on_exit = Dictionary[String, Variant]({
-"disabled": true
-})
-metadata/_custom_type_script = "uid://di3e8lyqvjft4"
 
 [node name="hurt" type="Node" parent="StateMachine" index="2" unique_id=2130344876 node_paths=PackedStringArray("on_completion")]
 script = ExtResource("12_m3ydn")
@@ -660,15 +602,7 @@ on_enter = Dictionary[String, Variant]({
 [node name="Inventory" parent="." index="11" unique_id=531146878 instance=ExtResource("15_gx6sm")]
 visible = false
 
-[node name="HitBox" parent="." index="12" unique_id=1838126655]
-position = Vector2(0, 0)
-collision_layer = 16
-
-[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=856153241]
-position = Vector2(8, 0)
-disabled = true
-
-[node name="HurtBox" parent="." index="13" unique_id=1240273397 node_paths=PackedStringArray("health_controller")]
+[node name="HurtBox" parent="." index="12" unique_id=1240273397 node_paths=PackedStringArray("health_controller")]
 collision_mask = 96
 health_controller = NodePath("../HealthController")
 

@@ -6,4 +6,3 @@ class_name DataPlayer
 @export var hp: int
 @export var max_hp: int
 @export var inventory: Array[ContentItem] = []
-@export var equipped: int

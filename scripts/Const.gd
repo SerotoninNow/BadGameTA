@@ -24,7 +24,6 @@ const TRANSITION = {
 
 const GROUP = {
 	PLAYER = "player",
-	ENEMY = "enemy",
 	SAVE = "save",
 	FLASH = "flash",
 	LEVEL = "level",

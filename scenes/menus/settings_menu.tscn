@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cywf4chupnsem"]
+[gd_scene format=3 uid="uid://ei4231ib4uu8"]
 
 [ext_resource type="Script" uid="uid://bfca8vxudutht" path="res://scripts/settings_menu.gd" id="1_ky16d"]
 
@@ -81,11 +81,11 @@ text = "Music Volume"
 
 [node name="MusicSlider" type="HSlider" parent="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1234763504]
 unique_name_in_owner = true
-layout_direction = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 2.0
+layout_direction = 2
 max_value = 1.0
 step = 0.05
 value = 1.0
@@ -97,24 +97,14 @@ text = "SFX Volume"
 
 [node name="SFXSlider" type="HSlider" parent="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=388654611]
 unique_name_in_owner = true
-layout_direction = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 2.0
+layout_direction = 2
 max_value = 1.0
 step = 0.05
 value = 1.0
-
-[node name="Language" type="Label" parent="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=8851199]
-custom_minimum_size = Vector2(175, 0)
-layout_mode = 2
-text = "Language
-"
-
-[node name="LanguageDropdown" type="OptionButton" parent="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1221140461]
-unique_name_in_owner = true
-layout_mode = 2
 
 [node name="Panel" type="Panel" parent="Panel/BackgroundPanel/MarginContainer/VBoxContainer" unique_id=332866723]
 custom_minimum_size = Vector2(2.08165e-12, 25)
@@ -135,5 +125,4 @@ text = "Close"
 
 [connection signal="value_changed" from="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
-[connection signal="item_selected" from="Panel/BackgroundPanel/MarginContainer/VBoxContainer/MarginContainer/GridContainer/LanguageDropdown" to="." method="_on_language_dropdown_item_selected"]
 [connection signal="pressed" from="Panel/BackgroundPanel/MarginContainer/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

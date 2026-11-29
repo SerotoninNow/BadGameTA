@@ -6,9 +6,9 @@ extends CharacterEntity
 @export_group("States")
 @export var on_transfer_start: State ## State to enable when player starts transfering.
 @export var on_transfer_end: State ## State to enable when player ends transfering.
+##@export var speed = 400;
 
 var player_id: int = 1 ## A unique id that is assigned to the player on creation. Player 1 will have player_id = 1 and each additional player will have an incremental id, 2, 3, 4, and so on.
-var equipped = 0 ## The id of the weapon equipped by the player.
 
 func _ready():
 	super._ready()
@@ -30,7 +30,6 @@ func get_data():
 	data.hp = health_controller.hp
 	data.max_hp = health_controller.max_hp
 	data.inventory = inventory.items if inventory else []
-	data.equipped = equipped
 	return data
 
 ##Handle the received player data (from a save file or when moving to another level).
@@ -42,7 +41,6 @@ func receive_data(data):
 		health_controller.max_hp = data.max_hp
 		if inventory:
 			inventory.items = data.inventory
-		equipped = data.equipped
 
 func _move_to_destination(destination_path: String):
 	if !destination_path:

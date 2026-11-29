@@ -1,4 +1,5 @@
 ## Moves an entity to the position clicked by the player, walking around obstacles.
+## Right clicking an Interactable moves the entity to it and interacts.
 class_name StateInputMove
 extends StateEntity
 
@@ -17,6 +18,7 @@ var _path_finder := ClickPathFinder.new()
 var _path := PackedVector2Array()
 var _path_index := 0
 var _needs_path := false
+var _interact_target: Interactable ## What to interact with, once reached.
 var _retries := 0
 var _closest_distance := INF
 var _time_without_progress := 0.0
@@ -24,20 +26,29 @@ var _time_without_progress := 0.0
 func exit():
 	super.exit()
 	_clear_destination()
+	_interact_target = null
 
 func handle_input(event: InputEvent):
 	if not entity or not entity.input_enabled:
 		return
 	if event is InputEventMouse and event.is_action_pressed(&"click"):
 		_set_destination(entity.get_canvas_transform().affine_inverse() * event.position)
+	elif event is InputEventMouse and event.is_action_pressed(&"interact_click"):
+		var hovered := Interactable.get_hovered()
+		if hovered:
+			_set_destination(hovered.global_position)
+			_interact_target = hovered
 
 func physics_update(delta):
 	if not entity:
 		return
 	if not entity.input_enabled:
 		_clear_destination()
+		_interact_target = null
 		return
 	entity.speed_multiplier = run_speed_increment if Input.is_action_pressed("run") else 1.0
+	if _can_interact():
+		_clear_destination()
 	_update_path()
 	if has_destination:
 		_advance(delta)
@@ -47,12 +58,26 @@ func physics_update(delta):
 		entity.velocity = entity.velocity.limit_length(entity.global_position.distance_to(_path[_path_index]) / delta)
 	else:
 		entity.stop()
+		_interact_with_target()
+
+## Whether the target is close enough, so there's no need to walk any further.
+func _can_interact() -> bool:
+	return is_instance_valid(_interact_target) and _interact_target.is_available() and _interact_target.is_in_reach(entity)
+
+func _interact_with_target():
+	if _can_interact():
+		var target := _interact_target
+		entity.face_towards(target.global_position)
+		_interact_target = null
+		target.interact(entity)
+	_interact_target = null # Arrived, or unable to get any closer.
 
 func _set_destination(position: Vector2):
 	destination = position
 	has_destination = true
 	_needs_path = true
 	_retries = 0
+	_interact_target = null
 
 func _clear_destination():
 	has_destination = false

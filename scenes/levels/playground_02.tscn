@@ -1,5 +1,6 @@
 [gd_scene load_steps=95 format=4 uid="uid://stlloemylyy0"]
 
+[ext_resource type="Script" path="res://components/interactable.gd" id="interactable"]
 [ext_resource type="PackedScene" uid="uid://b0b0jp36dubff" path="res://scenes/levels/Level.tscn" id="1_1jysu"]
 [ext_resource type="PackedScene" uid="uid://r3iqi7bb4jyw" path="res://scenes/props/potion.tscn" id="2_h8st3"]
 [ext_resource type="PackedScene" uid="uid://d2nwo602rnihe" path="res://entities/entity.tscn" id="2_tk081"]
@@ -24,6 +25,9 @@
 [ext_resource type="Script" uid="uid://qa3ikcf8scy7" path="res://scripts/state_machine/states/state_face.gd" id="18_nowak"]
 [ext_resource type="Script" uid="uid://c6r5xohr5314y" path="res://components/target_manager.gd" id="27_dln11"]
 [ext_resource type="Script" uid="uid://qawe0cujhuns" path="res://scripts/Direction.gd" id="29_dddes"]
+
+[sub_resource type="RectangleShape2D" id="Shape_hover"]
+size = Vector2(26, 42)
 
 [sub_resource type="Resource" id="Resource_iu1m7"]
 script = ExtResource("4_dln11")
@@ -519,9 +523,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5orbm"]
-radius = 28.0
-
 [sub_resource type="Resource" id="Resource_nowak"]
 script = ExtResource("29_dddes")
 direction = 0
@@ -564,9 +565,6 @@ position = Vector2(738, 257)
 position = Vector2(560, 253)
 contents = Array[ExtResource("4_dln11")]([SubResource("Resource_iu1m7")])
 
-[node name="InteractionArea" parent="Props/Chest" index="2"]
-metadata/_custom_type_script = "uid://bgm8n3pwwbymt"
-
 [node name="call_get_contents" parent="Props/Chest/StateMachine" index="2"]
 metadata/_custom_type_script = "uid://dd2m5xedjwd4m"
 
@@ -578,9 +576,6 @@ metadata/_custom_type_script = "uid://cwq4nm0vsv1l5"
 
 [node name="Door" parent="Props" index="2" instance=ExtResource("6_nowak")]
 position = Vector2(1296, 24)
-
-[node name="InteractionArea" parent="Props/Door" index="2"]
-metadata/_custom_type_script = "uid://bgm8n3pwwbymt"
 
 [node name="StateMachine" parent="Props/Door" index="3" groups=["save"]]
 
@@ -608,25 +603,21 @@ position = Vector2(64, 120)
 material = SubResource("ShaderMaterial_mbwuw")
 sprite_frames = SubResource("SpriteFrames_1yy5c")
 
-[node name="InteractionArea" type="Area2D" parent="Entities/NPC" index="7"]
-z_index = -1
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("6_js8n1")
-metadata/_custom_type_script = "uid://bgm8n3pwwbymt"
+[node name="Interactable" type="Area2D" parent="Entities/NPC" index="7" node_paths=PackedStringArray("sprite")]
+script = ExtResource("interactable")
+sprite = NodePath("../AnimatedSprite2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC/InteractionArea" index="0"]
-shape = SubResource("CircleShape2D_5orbm")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/NPC/Interactable" index="0"]
+position = Vector2(0, -14)
+shape = SubResource("Shape_hover")
 
 [node name="StateMachine" type="Node" parent="Entities/NPC" index="8" node_paths=PackedStringArray("current_state")]
 script = ExtResource("7_7ld0m")
 current_state = NodePath("interact")
 
-[node name="interact" type="Node" parent="Entities/NPC/StateMachine" index="0" node_paths=PackedStringArray("interaction_area", "on_completion")]
+[node name="interact" type="Node" parent="Entities/NPC/StateMachine" index="0" node_paths=PackedStringArray("interactable", "on_completion")]
 script = ExtResource("8_wnv1r")
-interaction_area = NodePath("../../InteractionArea")
-action_trigger = "interact"
+interactable = NodePath("../../Interactable")
 one_shot = false
 on_completion = [NodePath("../start_dialogue")]
 

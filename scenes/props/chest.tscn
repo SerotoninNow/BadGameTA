@@ -1,16 +1,19 @@
 [gd_scene load_steps=24 format=3 uid="uid://bfgn02yd5ftws"]
 
+[ext_resource type="Script" path="res://components/interactable.gd" id="interactable"]
 [ext_resource type="Texture2D" uid="uid://61occmkqb206" path="res://scenes/props/chest.png" id="1_dsvcm"]
 [ext_resource type="Script" uid="uid://dp66ice2hhj8n" path="res://scripts/state_machine/state_machine.gd" id="2_cxsuu"]
 [ext_resource type="Script" uid="uid://6jad587efd0c" path="res://scenes/props/get_contents.gd" id="2_db0e2"]
 [ext_resource type="Script" uid="uid://cmc5vhgmy6nat" path="res://scripts/state_machine/states/state_interact.gd" id="3_xbw31"]
-[ext_resource type="Script" uid="uid://bgm8n3pwwbymt" path="res://scripts/interaction_area.gd" id="4_6rb7r"]
 [ext_resource type="Script" uid="uid://dkpvtulr5kry3" path="res://scripts/state_machine/states/state_tween.gd" id="4_8p6ij"]
 [ext_resource type="Script" uid="uid://cgcn0yomfj20s" path="res://scripts/state_machine/tween_data.gd" id="5_0n50a"]
 [ext_resource type="Script" uid="uid://dgeu5dy2dlgxo" path="res://scripts/checks/check.gd" id="6_gbvtw"]
 [ext_resource type="Script" uid="uid://btmy7sadqiuav" path="res://scripts/state_machine/states/state_animation.gd" id="6_v7cmp"]
 [ext_resource type="Script" uid="uid://cwdbt1w4qmrrg" path="res://scripts/checks/check_direction.gd" id="7_q6olh"]
 [ext_resource type="Script" uid="uid://dd2m5xedjwd4m" path="res://scripts/state_machine/states/state_callable.gd" id="10_gbvtw"]
+
+[sub_resource type="RectangleShape2D" id="Shape_hover"]
+size = Vector2(42, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_niryh"]
 size = Vector2(40, 26)
@@ -86,9 +89,6 @@ _data = {
 &"opened": SubResource("Animation_r5a30")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_db0e2"]
-radius = 32.0
-
 [sub_resource type="Resource" id="Resource_6rb7r"]
 resource_name = "direction"
 script = ExtResource("7_q6olh")
@@ -145,27 +145,23 @@ libraries = {
 }
 autoplay = "idle"
 
-[node name="InteractionArea" type="Area2D" parent="."]
-z_index = -1
+[node name="Interactable" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
 position = Vector2(0, 3)
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("4_6rb7r")
-metadata/_custom_type_script = ExtResource("4_6rb7r")
+script = ExtResource("interactable")
+sprite = NodePath("..")
+reach = 56.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
-shape = SubResource("CircleShape2D_db0e2")
-debug_color = Color(0.611765, 0.529412, 0.286275, 0.419608)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_hover")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state") groups=["save"]]
 script = ExtResource("2_cxsuu")
 current_state = NodePath("idle")
 
-[node name="idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("interaction_area", "on_completion")]
+[node name="idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("interactable", "on_completion")]
 script = ExtResource("3_xbw31")
-interaction_area = NodePath("../../InteractionArea")
-action_trigger = "interact"
+interactable = NodePath("../../Interactable")
 conditions = Array[ExtResource("6_gbvtw")]([SubResource("Resource_6rb7r")])
 on_completion = [NodePath("../open")]
 

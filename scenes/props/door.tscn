@@ -1,10 +1,13 @@
 [gd_scene load_steps=14 format=3 uid="uid://sqqjx0j33xse"]
 
+[ext_resource type="Script" path="res://components/interactable.gd" id="interactable"]
 [ext_resource type="Texture2D" uid="uid://d26pe861y7rye" path="res://scenes/props/door.png" id="1_fpb0w"]
 [ext_resource type="Script" uid="uid://dp66ice2hhj8n" path="res://scripts/state_machine/state_machine.gd" id="2_a78jy"]
 [ext_resource type="Script" uid="uid://cmc5vhgmy6nat" path="res://scripts/state_machine/states/state_interact.gd" id="3_gxend"]
-[ext_resource type="Script" uid="uid://bgm8n3pwwbymt" path="res://scripts/interaction_area.gd" id="3_mctn1"]
 [ext_resource type="Script" uid="uid://btmy7sadqiuav" path="res://scripts/state_machine/states/state_animation.gd" id="4_eh4fy"]
+
+[sub_resource type="RectangleShape2D" id="Shape_hover"]
+size = Vector2(96, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wjin"]
 size = Vector2(98, 92)
@@ -133,9 +136,6 @@ _data = {
 &"opened": SubResource("Animation_2lh8i")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mctn1"]
-size = Vector2(96, 26)
-
 [node name="Door" type="Sprite2D"]
 texture = ExtResource("1_fpb0w")
 hframes = 4
@@ -155,27 +155,22 @@ libraries = {
 }
 speed_scale = 0.3
 
-[node name="InteractionArea" type="Area2D" parent="."]
-z_index = -1
+[node name="Interactable" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
 position = Vector2(0, 44)
-collision_layer = 0
-collision_mask = 8
-monitorable = false
-script = ExtResource("3_mctn1")
-metadata/_custom_type_script = ExtResource("3_mctn1")
+script = ExtResource("interactable")
+sprite = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
-shape = SubResource("RectangleShape2D_mctn1")
-debug_color = Color(0.619608, 0.52549, 0.27451, 0.419608)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -44)
+shape = SubResource("Shape_hover")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
 script = ExtResource("2_a78jy")
 current_state = NodePath("closed")
 
-[node name="closed" type="Node" parent="StateMachine" node_paths=PackedStringArray("interaction_area", "on_completion")]
+[node name="closed" type="Node" parent="StateMachine" node_paths=PackedStringArray("interactable", "on_completion")]
 script = ExtResource("3_gxend")
-interaction_area = NodePath("../../InteractionArea")
-action_trigger = "interact"
+interactable = NodePath("../../Interactable")
 on_completion = [NodePath("../open")]
 
 [node name="animation_closed" type="Node" parent="StateMachine/closed" node_paths=PackedStringArray("animation_player")]

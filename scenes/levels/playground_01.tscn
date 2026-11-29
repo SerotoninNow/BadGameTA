@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://dgeu5dy2dlgxo" path="res://scripts/checks/check.gd" id="8_anikj"]
 [ext_resource type="Script" uid="uid://cwdbt1w4qmrrg" path="res://scripts/checks/check_direction.gd" id="9_ja7so"]
 
+[ext_resource type="PackedScene" path="res://scenes/props/orange_box.tscn" id="orange_box"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtq1x"]
 resource_local_to_scene = true
 size = Vector2(64, 32)
@@ -69,6 +71,9 @@ autoplay = &"idle"
 [node name="picked" parent="Props/Potion/StateMachine" index="2" node_paths=PackedStringArray("on_completion")]
 on_completion = [NodePath("../idle")]
 delay_completion = Vector2(3, 3)
+
+[node name="OrangeBox" parent="Props" index="3" instance=ExtResource("orange_box")]
+position = Vector2(224, 272)
 
 [node name="P1" parent="Entities" index="0"]
 position = Vector2(96, 240)

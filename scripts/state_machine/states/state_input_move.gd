@@ -4,12 +4,10 @@ extends StateEntity
 
 const ClickPathFinder = preload("res://scripts/click_path_finder.gd")
 const MIN_PROGRESS := 1.0 ## Pixels the entity must get closer by to not be considered stuck.
-const CORNER_DISTANCE := 3.0 ## How close to get to a corner of the path before heading to the next one.
-const MIN_SPEED := 60.0 ## Speed never goes below this value when slowing down near the end of the path.
 const MAX_RETRIES := 3 ## How many times to look for another path when stuck, before giving up.
 
 @export var run_speed_increment := 1.5
-@export var arrive_distance := 4.0 ## The entity stops when it is at least this close to the clicked position.
+@export var arrive_distance := 0.5 ## The entity stops when it is at least this close to the clicked position.
 @export var stuck_time := 0.25 ## Seconds without progress (e.g. because something moved in the way) before looking for another path.
 
 var destination := Vector2.ZERO ## The clicked position.
@@ -44,10 +42,11 @@ func physics_update(delta):
 	if has_destination:
 		_advance(delta)
 	if has_destination:
-		_limit_speed()
 		entity.move_towards(_path[_path_index])
+		# Don't go past the target in the last step.
+		entity.velocity = entity.velocity.limit_length(entity.global_position.distance_to(_path[_path_index]) / delta)
 	else:
-		entity.stop(true)
+		entity.stop()
 
 func _set_destination(position: Vector2):
 	destination = position
@@ -71,14 +70,6 @@ func _update_path():
 		_path_index = 0
 		_reset_progress()
 
-## Slows down near the end of the path, in order not to overshoot when the last stretch is too short to brake.
-func _limit_speed():
-	var remaining := entity.global_position.distance_to(_path[_path_index])
-	for i in range(_path_index + 1, _path.size()):
-		remaining += _path[i - 1].distance_to(_path[i])
-	var safe_speed := maxf(sqrt(1.5 * entity.friction * remaining), MIN_SPEED)
-	entity.speed_multiplier = minf(entity.speed_multiplier, safe_speed / entity.max_speed)
-
 func _reset_progress():
 	_closest_distance = INF
 	_time_without_progress = 0.0
@@ -87,19 +78,14 @@ func _reset_progress():
 func _advance(delta: float):
 	var distance = entity.global_position.distance_to(_path[_path_index])
 	if _path_index < _path.size() - 1:
-		# Cut the corner only within the distance covered in a single frame.
-		if distance <= maxf(CORNER_DISTANCE, entity.velocity.length() * delta):
+		# Turn one step before the corner, to keep the speed constant.
+		if distance <= entity.max_speed * entity.speed_multiplier * delta:
 			_path_index += 1
 			_reset_progress()
 			return
-	else:
-		# Start braking early enough to not slide past the destination.
-		var direction = entity.global_position.direction_to(_path[_path_index])
-		var approach_speed = maxf(entity.velocity.dot(direction), 0.0)
-		var braking_distance = approach_speed * approach_speed / (2.0 * entity.friction)
-		if distance <= maxf(arrive_distance, braking_distance):
-			_clear_destination()
-			return
+	elif distance <= arrive_distance:
+		_clear_destination()
+		return
 	if distance < _closest_distance - MIN_PROGRESS:
 		_closest_distance = distance
 		_time_without_progress = 0.0

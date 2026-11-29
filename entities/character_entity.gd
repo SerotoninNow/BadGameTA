@@ -11,13 +11,11 @@ extends CharacterBody2D
 @export var initial_facing: Direction ## The initial direction the entity will face when spawned.
 
 @export_group("Movement")
-@export var max_speed := 250.0 ## The maximum speed the entity can reach while moving.
-@export var friction := 2000.0 ## Affects the time it takes for the entity to reach max_speed or to stop.
+@export var max_speed := 250.0 ## The speed of the entity while moving (before applying speed_multiplier).
 @export var blocks_detector: RayCast2D ## A RayCast2D node to identify when the entity is in front of a tile or element that blocks it.
 @export var fall_detector: ShapeCast2D ## A ShapeCast2D node that identifies when the entity is falling, triggering the "on_fall" state.
 @export var running_particles: GPUParticles2D = null ## A GPUParticles2D to enable when the entity is running (is_running == true).
 var speed_multiplier := 1.0
-var friction_multiplier := 1.0
 
 @export_group("States")
 @export var on_fall: State ## State to enable when this entity falls.
@@ -112,25 +110,22 @@ func face_towards(_position):
 	var direction = global_position.direction_to(_position)
 	facing = direction
 
-## Moves the entity towards a position, with the possibility to modify speed and friction.
+## Moves the entity towards a position, at a constant speed.
 func move_towards(_position):
 	var direction = global_position.direction_to(_position)
 	move(direction)
 
-## Handles entity movement, applying the right velocity to the body.
+## Moves the entity in a direction at a constant speed, without acceleration. Stops it if direction is zero.
 func move(direction: Vector2):
-	var delta = get_process_delta_time()
-	var target_velocity = Vector2.ZERO
 	var moving_direction := direction.normalized()
-	var new_friction = friction
 	moving_direction *= 1 if not invert_moving_direction else -1
-	if moving_direction != Vector2.ZERO:
-		if update_facing_with_movement:
-			facing = moving_direction
-		speed = max_speed * speed_multiplier
-		new_friction = friction * friction_multiplier
-		target_velocity = moving_direction * speed
-	velocity = velocity.move_toward(target_velocity, new_friction * delta)
+	if moving_direction == Vector2.ZERO:
+		stop()
+		return
+	if update_facing_with_movement:
+		facing = moving_direction
+	speed = max_speed * speed_multiplier
+	velocity = moving_direction * speed
 
 ##Applies a flash to all children Sprite2D nodes found in group "flash" of the entity. 
 func flash(power := 0.0, duration := 0.15, color := Color.TRANSPARENT):
@@ -159,11 +154,8 @@ func enable_state(state: State):
 		state.enable()
 
 ##Stops the entity, setting its velocity to 0.
-func stop(smoothly := false):
-	if smoothly:
-		move(Vector2.ZERO)
-	else:
-		velocity = Vector2.ZERO
+func stop():
+	velocity = Vector2.ZERO
 
 ##Stops the entity and disables its process.
 func disable_entity(value: bool, delay = 0.0):

@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://bybfkbp6hi8r0" path="res://components/transfer.tscn" id="7_w2oln"]
 [ext_resource type="Script" uid="uid://dgeu5dy2dlgxo" path="res://scripts/checks/check.gd" id="8_anikj"]
 [ext_resource type="Script" uid="uid://cwdbt1w4qmrrg" path="res://scripts/checks/check_direction.gd" id="9_ja7so"]
-
 [ext_resource type="PackedScene" path="res://scenes/props/orange_box.tscn" id="orange_box"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtq1x"]
@@ -72,7 +71,7 @@ autoplay = &"idle"
 on_completion = [NodePath("../idle")]
 delay_completion = Vector2(3, 3)
 
-[node name="OrangeBox" parent="Props" index="3" instance=ExtResource("orange_box")]
+[node name="OrangeBox" parent="Props" index="3" unique_id=1961373460 instance=ExtResource("orange_box")]
 position = Vector2(224, 272)
 
 [node name="P1" parent="Entities" index="0"]

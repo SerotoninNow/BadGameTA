@@ -4,7 +4,7 @@ class_name Level
 
 @export_tool_button("Clear Tilemap Layers", "Callable") var clear_action = clear_tilemap_layers
 
-@onready var tilemap_layers: Node2D = %Layers
+@onready var tilemap_layers: Node2D = get_node_or_null("%Layers")
 
 var destination_name: String ## Used when moving between levels to get the right destination position for the player in the loaded level.
 var player_id: int ## Used when moving between levels to save the player facing direction.
@@ -29,6 +29,8 @@ func receive_data(data):
 		player_id = data.player_id
 
 func clear_tilemap_layers():
+	if not tilemap_layers:
+		return
 	for node in tilemap_layers.get_children():
 		if node is TileMapLayer:
 			node.clear()

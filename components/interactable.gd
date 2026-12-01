@@ -14,6 +14,7 @@ const DIRECTIONS: Array[Vector2] = [
 @export var outline_color := Color.WHITE
 @export var outline_width := 2.0 ## In pixels.
 @export var reach := 48.0 ## How close the player must get in order to interact.
+@export_multiline var confirm_text := "" ## If set, a confirmation box with this text is shown before interacting.
 @export var on_interact: State ## Optional state to enable on interaction. It receives the entity as a parameter.
 
 ## Emitted when an entity interacts with this object.
@@ -60,6 +61,8 @@ func is_in_reach(entity: Node2D) -> bool:
 	return global_position.distance_to(entity.global_position) <= reach
 
 func interact(entity: CharacterEntity) -> void:
+	if not confirm_text.is_empty() and not await ConfirmBox.ask(confirm_text):
+		return
 	interacted.emit(entity)
 	if on_interact:
 		on_interact.enable({"entity": entity})

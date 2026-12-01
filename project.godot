@@ -25,6 +25,8 @@ config/icon="uid://cvnvko43mnhfy"
 Globals="*res://scripts/autoloads/Globals.gd"
 SceneManager="*res://scripts/autoloads/SceneManager.gd"
 DataManager="*res://scripts/autoloads/DataManager.gd"
+PopupTrigger="*res://scripts/autoloads/popup_trigger.gd"
+ConfirmBox="*res://scenes/popups/confirmation_box.tscn"
 Debugger="*res://scripts/autoloads/debugger.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 

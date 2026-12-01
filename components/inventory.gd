@@ -13,7 +13,7 @@ func _ready() -> void:
 	visible = is_open
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(action_trigger):
+	if event.is_action_pressed(action_trigger) and not ConfirmBox.visible:
 		toggle_inventory()
 
 func toggle_inventory():

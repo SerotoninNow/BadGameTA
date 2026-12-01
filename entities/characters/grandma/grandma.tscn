@@ -43,6 +43,7 @@ parameters/walk/TimeScale/scale = 1.0
 script = ExtResource("interactable")
 sprite = NodePath("../AnimatedSprite2D")
 outline_width = 1.0
+confirm_text = "Talk to Grandma?"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 position = Vector2(0, -8)

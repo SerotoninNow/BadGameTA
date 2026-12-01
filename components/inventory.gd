@@ -7,13 +7,13 @@ extends CanvasLayer
 @onready var item_list: ItemList = $MarginContainer/ItemList
 
 var is_open := false
-var items: Array[ContentItem] = [] ## The items in this inventory.
+var items: Array[ContentItem] = [] ## the items in this inventory.
 
 func _ready() -> void:
 	visible = is_open
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(action_trigger) and not ConfirmBox.visible:
+	if event.is_action_pressed(action_trigger) and not ConfirmBox.visible and not AdPopup.visible:
 		toggle_inventory()
 
 func toggle_inventory():
@@ -26,7 +26,7 @@ func toggle_inventory():
 	else:
 		item_list.clear()
 
-##Get the index of the item in inventory, -1 if not found.
+##get the index of the item in inventory, -1 if not found.
 func is_item_in_inventory(item_name: String, quantity := 1) -> int:
 	var item_index := -1
 	for i in items.size():
@@ -35,7 +35,7 @@ func is_item_in_inventory(item_name: String, quantity := 1) -> int:
 			item_index = i
 	return item_index
 
-##Adds an item to the inventory.
+##adds an item to the inventory.
 func add_item(item: DataItem, quantity: int):
 	var item_index = is_item_in_inventory(item.resource_name)
 	if item_index >= 0:
@@ -48,7 +48,7 @@ func add_item(item: DataItem, quantity: int):
 		items.append(content)
 		print("%s added to %s's inventory! q: %s" % [item.resource_name, self.name, quantity])
 
-##Removes an item from the inventory, if the item already exists in inventory.
+##removes an item from the inventory, if the item already exists in inventory.
 func remove_item(item_name: String, quantity: int):
 	var item_index = is_item_in_inventory(item_name)
 	if item_index >= 0:

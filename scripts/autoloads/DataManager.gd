@@ -1,12 +1,12 @@
-# Takes care of loading or creating a new save game and provides appropriate
+# takes care of loading or creating a new save game and provides appropriate
 # resources to the user interface and the entity.
 extends Node
 
-# We always keep a reference to the SaveFileManager resource here to prevent it from unloading.
+# we always keep a reference to the savefilemanager resource here to prevent it from unloading.
 var _file: SaveFileManager
-# The method name to call on nodes that need to receive data from the save file.
+# the method name to call on nodes that need to receive data from the save file.
 const RECEIVE_DATA_METHOD = "receive_data"
-# The method name to call on nodes that need to provide data to the save file.
+# the method name to call on nodes that need to provide data to the save file.
 const GET_DATA_METHOD = "get_data"
 
 signal game_saved
@@ -18,11 +18,11 @@ func _ready():
 func get_file_data():
 	return _file
 
-## Called when starting a new game.
+## called when starting a new game.
 func reset_file_data():
 	_file = SaveFileManager.new()
 
-## Called when loading a game.
+## called when loading a game.
 func load_file_data():
 	_file = SaveFileManager.load_save_file()
 
@@ -38,11 +38,11 @@ func get_node_data(path: String):
 		return nodes_data[path]
 	return null
 
-## Used to save nodes state data of the level and players data before removing the level.
+## used to save nodes state data of the level and players data before removing the level.
 func save_level_data():
 	_save_nodes_data()
 
-## Used to load nodes state data of the level when entering a level.
+## used to load nodes state data of the level when entering a level.
 func load_level_data():
 	_load_nodes_data()
 
@@ -78,7 +78,7 @@ func _load_nodes_data():
 func _save_nodes_data():
 	for node: Node in _get_save_nodes():
 		if node != null and node.has_method(GET_DATA_METHOD):
-			# Check if the node is a player entity. Player's data is handled differently.
+			# check if the node is a player entity. player's data is handled differently.
 			if node is PlayerEntity:
 				var path = node.player_id
 				get_file_data().player_data[path] = node.call(GET_DATA_METHOD)

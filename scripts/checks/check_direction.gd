@@ -6,7 +6,7 @@ extends Check
 	Direction.DIRECTION.LEFT,
 	Direction.DIRECTION.RIGHT,
 	Direction.DIRECTION.UP
-) var direction ## Check if the entity is facing the right direction.
+) var direction ## check if the entity is facing the right direction.
 
 func check(on = null) -> bool:
 	if on is not CharacterEntity:

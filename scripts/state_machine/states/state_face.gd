@@ -1,11 +1,11 @@
-## A state that controls the facing direction of an entity.  
-## The entity can either face a fixed direction or dynamically face a target position.  
+## a state that controls the facing direction of an entity.  
+## the entity can either face a fixed direction or dynamically face a target position.  
 class_name StateFace
 extends StateEntity
 
-## The direction the entity should face.
+## the direction the entity should face.
 @export var direction: Direction
-## If set, the entity will face toward the target position instead of using the specified direction.
+## if set, the entity will face toward the target position instead of using the specified direction.
 @export var target_manager: TargetManager
 
 func enter():

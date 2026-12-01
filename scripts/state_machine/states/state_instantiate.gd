@@ -1,10 +1,10 @@
-## This state instantiates a scene and adds it to a parent node.
+## this state instantiates a scene and adds it to a parent node.
 class_name StateInstantiate
 extends State
 
-@export var parent: Node ## The parent node to add the instance to. If not set, the root node will be used.
-@export var parent_of_parent := false ## If true, the parent will be the parent of the parent node.
-@export var scene: PackedScene ## The scene to instantiate.
+@export var parent: Node ## the parent node to add the instance to. if not set, the root node will be used.
+@export var parent_of_parent := false ## if true, the parent will be the parent of the parent node.
+@export var scene: PackedScene ## the scene to instantiate.
 
 func enter():
 	if !scene:

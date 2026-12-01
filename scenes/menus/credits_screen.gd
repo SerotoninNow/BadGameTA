@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Shows the credits. Closes with the Close button or Escape.
+## shows the credits. closes with the close button or escape.
 
 signal closed
 
@@ -7,6 +7,7 @@ const CREDITS := [
 	["Art", [
 		["Character Templates Pack", "ErisEsra()", "https://erisesra.itch.io/character-templates-pack"],
 		["Pixel Interior - Living Room & Kitchen", "bitglow", "https://bitglow.itch.io/pixelinterior-livingroomkitchen"],
+		["Free Billboards and Advertising Pixel Art", "CraftPix.net", "https://craftpix.net/freebies/free-billboards-and-advertising-pixel-art/"],
 	]],
 	["Fonts", [
 		["W95FA", "MadeByArne", "https://www.dafont.com/madebyarne.d9142"],

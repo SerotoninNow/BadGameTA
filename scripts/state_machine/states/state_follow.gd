@@ -1,10 +1,10 @@
 @tool
 extends StateEntity
-## Makes an entity follow a target. The entity won't avoids obstacles. Use a StateNavigation instead.
+## makes an entity follow a target. the entity won't avoids obstacles. use a statenavigation instead.
 class_name StateFollow
 
 @export var target_manager: TargetManager
-@export var flee := false: ## If true, entity will flee away from the target instead of following it.
+@export var flee := false: ## if true, entity will flee away from the target instead of following it.
 	set(value):
 		flee = value
 		if entity:

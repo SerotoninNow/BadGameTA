@@ -1,11 +1,11 @@
 @icon("../icons/StateDialogue.svg")
 extends State
-##Starts a dialogue from DialogueManager.
+##starts a dialogue from dialoguemanager.
 class_name StateDialogue
 
-@export var dialogue: DialogueResource ## The dialogue of reference.
-@export var title = "" ## The title of the dialogue in the dialogue resource.
-@export var pause := true ## Pause the game when dialogue is on screen.
+@export var dialogue: DialogueResource ## the dialogue of reference.
+@export var title = "" ## the title of the dialogue in the dialogue resource.
+@export var pause := true ## pause the game when dialogue is on screen.
 
 func enter():
 	if dialogue:

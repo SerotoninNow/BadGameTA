@@ -1,31 +1,31 @@
-##Script attached to the Entity node, which represents all the characters entities of the game.
-##The Entity node is used as a base to create players and any other npc.
+##script attached to the entity node, which represents all the characters entities of the game.
+##the entity node is used as a base to create players and any other npc.
 class_name CharacterEntity
 extends CharacterBody2D
 
 @export_group("Settings")
-@export var animation_tree: AnimationTree ## The AnimationTree attached to this entity, needed to manage animations.
-@export var sync_rotation: Array[Node2D] ## A list of nodes that update their rotation based on the direction the entity is facing.
-@export var health_controller: HealthController ## The HealthController that handles this entity hp.
-@export var inventory: Inventory = null ## The inventory of the entity.
-@export var initial_facing: Direction ## The initial direction the entity will face when spawned.
+@export var animation_tree: AnimationTree ## the animationtree attached to this entity, needed to manage animations.
+@export var sync_rotation: Array[Node2D] ## a list of nodes that update their rotation based on the direction the entity is facing.
+@export var health_controller: HealthController ## the healthcontroller that handles this entity hp.
+@export var inventory: Inventory = null ## the inventory of the entity.
+@export var initial_facing: Direction ## the initial direction the entity will face when spawned.
 
 @export_group("Movement")
-@export var max_speed := 250.0 ## The speed of the entity while moving (before applying speed_multiplier).
-@export var blocks_detector: RayCast2D ## A RayCast2D node to identify when the entity is in front of a tile or element that blocks it.
-@export var fall_detector: ShapeCast2D ## A ShapeCast2D node that identifies when the entity is falling, triggering the "on_fall" state.
-@export var running_particles: GPUParticles2D = null ## A GPUParticles2D to enable when the entity is running (is_running == true).
+@export var max_speed := 250.0 ## the speed of the entity while moving (before applying speed_multiplier).
+@export var blocks_detector: RayCast2D ## a raycast2d node to identify when the entity is in front of a tile or element that blocks it.
+@export var fall_detector: ShapeCast2D ## a shapecast2d node that identifies when the entity is falling, triggering the "on_fall" state.
+@export var running_particles: GPUParticles2D = null ## a gpuparticles2d to enable when the entity is running (is_running == true).
 var speed_multiplier := 1.0
 
 @export_group("States")
-@export var on_fall: State ## State to enable when this entity falls.
-@export var on_screen_entered: State ## State to enable when this entity is visible on screen.
-@export var on_screen_exited: State ## State to enable when this entity is outside the visible screen.
+@export var on_fall: State ## state to enable when this entity falls.
+@export var on_screen_entered: State ## state to enable when this entity is visible on screen.
+@export var on_screen_exited: State ## state to enable when this entity is outside the visible screen.
 
-@onready var input_enabled: bool = self is PlayerEntity ## If enabled, the entity will respond to input-listening states, such as state_interact and state_input_listener.
+@onready var input_enabled: bool = self is PlayerEntity ## if enabled, the entity will respond to input-listening states, such as state_interact and state_input_listener.
 
-var screen_notifier: VisibleOnScreenNotifier2D ## The instance of a VisibleOnScreenNotifier2D node, automatically created to handle the on_screen_entered and on_screen_exited states in the entity.
-var facing := Vector2.DOWN: ## The direction the entity is facing.
+var screen_notifier: VisibleOnScreenNotifier2D ## the instance of a visibleonscreennotifier2d node, automatically created to handle the on_screen_entered and on_screen_exited states in the entity.
+var facing := Vector2.DOWN: ## the direction the entity is facing.
 	set(value):
 		if value != facing and value != Vector2.ZERO:
 			direction_changed.emit(value)
@@ -33,25 +33,25 @@ var facing := Vector2.DOWN: ## The direction the entity is facing.
 			for n in sync_rotation:
 				n.rotation = facing.angle()
 var update_facing_with_movement := true
-var speed := 0.0 ## The current speed of the entity.
-var invert_moving_direction := false ## Inverts the movement direction. Useful for moving an entity away from the target position.
-var safe_position := Vector2.ZERO ## The last position of the entity that was deemed safe. It is updated while the entity is not falling and is eventually reassigned to the entity by calling the return_to_safe_position method.
+var speed := 0.0 ## the current speed of the entity.
+var invert_moving_direction := false ## inverts the movement direction. useful for moving an entity away from the target position.
+var safe_position := Vector2.ZERO ## the last position of the entity that was deemed safe. it is updated while the entity is not falling and is eventually reassigned to the entity by calling the return_to_safe_position method.
 
 @export_group("Actions")
-var is_moving: bool: ## True if velocity is non-zero.
+var is_moving: bool: ## true if velocity is non-zero.
 	get():
 		return velocity != Vector2.ZERO
-var is_running: bool: ## Ttrue if the entity is moving and speed > max_speed.
+var is_running: bool: ## ttrue if the entity is moving and speed > max_speed.
 	get():
 		return is_moving and speed > max_speed
-var is_hurting := false ## Set to true when the entity enters the on_hurt state, false when it leaves it.
-var is_blocked := false: ## True when blocks_detector is colliding.
+var is_hurting := false ## set to true when the entity enters the on_hurt state, false when it leaves it.
+var is_blocked := false: ## true when blocks_detector is colliding.
 	get():
 		return blocks_detector.is_colliding() if blocks_detector != null else false
-var is_falling := false ## Set to true when the entity enters the on_fall state, false when it leaves it.
+var is_falling := false ## set to true when the entity enters the on_fall state, false when it leaves it.
 
-## Emitted when the entity's movement direction changes.  
-## @param direction The new movement direction as a Vector2.
+## emitted when the entity's movement direction changes.  
+## @param direction the new movement direction as a vector2.
 signal direction_changed(direction: Vector2)
 
 func _ready():
@@ -78,13 +78,13 @@ func _init_screen_notifier():
 			screen_notifier.screen_exited.connect(func(): enable_state(on_screen_exited))
 		add_child(screen_notifier)
 
-##internal - Used to update the current animation in the AnimationTree with the facing direction.
+##internal - used to update the current animation in the animationtree with the facing direction.
 func _update_animation():
 	var current_anim = animation_tree.get("parameters/playback").get_current_node()
 	if current_anim:
 		animation_tree.set("parameters/%s/BlendSpace2D/blend_position" % current_anim, Vector2(facing.x, facing.y))
 
-##internal - Checks if the entity is inside an area that it is considered a falling zone.
+##internal - checks if the entity is inside an area that it is considered a falling zone.
 func _check_falling():
 	if not Const.HAZARDS_ENABLED:
 		return
@@ -93,31 +93,31 @@ func _check_falling():
 	if not is_falling and fall_detector.is_colliding() and on_fall:
 		enable_state(on_fall)
 
-## Used to load entity data (from a save file).
+## used to load entity data (from a save file).
 func receive_data(data: DataEntity):
 	if data:
 		global_position = data.position
 		facing = data.facing
 
-## Get the entity data to save.
+## get the entity data to save.
 func get_data():
 	var data = DataEntity.new()
 	data.position = global_position
 	data.facing = facing
 	return data
 
-## Updates the facing direction to point towards a given position.  
-## @param _position The target position to face.
+## updates the facing direction to point towards a given position.  
+## @param _position the target position to face.
 func face_towards(_position):
 	var direction = global_position.direction_to(_position)
 	facing = direction
 
-## Moves the entity towards a position, at a constant speed.
+## moves the entity towards a position, at a constant speed.
 func move_towards(_position):
 	var direction = global_position.direction_to(_position)
 	move(direction)
 
-## Moves the entity in a direction at a constant speed, without acceleration. Stops it if direction is zero.
+## moves the entity in a direction at a constant speed, without acceleration. stops it if direction is zero.
 func move(direction: Vector2):
 	var moving_direction := direction.normalized()
 	moving_direction *= 1 if not invert_moving_direction else -1
@@ -129,7 +129,7 @@ func move(direction: Vector2):
 	speed = max_speed * speed_multiplier
 	velocity = moving_direction * speed
 
-##Applies a flash to all children Sprite2D nodes found in group "flash" of the entity. 
+##applies a flash to all children sprite2d nodes found in group "flash" of the entity. 
 func flash(power := 0.0, duration := 0.15, color := Color.TRANSPARENT):
 	var nodes_to_flash: Array[Node] = get_children(true).filter(func(n: Node): return n.is_in_group(Const.GROUP.FLASH))
 	for n in nodes_to_flash:
@@ -140,13 +140,13 @@ func flash(power := 0.0, duration := 0.15, color := Color.TRANSPARENT):
 		await get_tree().create_timer(duration).timeout
 		flash(0)
 
-##Useful for dashing.
+##useful for dashing.
 func add_impulse(force := 0.0):
 	velocity += facing * force
 
-##Returns the entity to the latest safe position.[br]
+##returns the entity to the latest safe position.[br]
 ##safe_position is updated while the entity is not over a falling zone.[br]
-##It is considered a non-safe position a position where the entity falls.
+##it is considered a non-safe position a position where the entity falls.
 func return_to_safe_position():
 	if safe_position != Vector2.ZERO:
 		global_position = safe_position
@@ -155,11 +155,11 @@ func enable_state(state: State):
 	if state and health_controller.hp > 0:
 		state.enable()
 
-##Stops the entity, setting its velocity to 0.
+##stops the entity, setting its velocity to 0.
 func stop():
 	velocity = Vector2.ZERO
 
-##Stops the entity and disables its process.
+##stops the entity and disables its process.
 func disable_entity(value: bool, delay = 0.0):
 	await get_tree().create_timer(delay).timeout
 	stop()

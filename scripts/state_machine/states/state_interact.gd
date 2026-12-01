@@ -1,30 +1,30 @@
 @tool
 @icon("../icons/StateInteract.svg")
 extends State
-## Handle entity interactions.
+## handle entity interactions.
 class_name StateInteract
 
-@export var interaction_area: InteractionArea: ## Interaction will trigger only if entity is inside this area.
+@export var interaction_area: InteractionArea: ## interaction will trigger only if entity is inside this area.
 	set(value):
 		interaction_area = value
 		update_configuration_warnings()
-@export var interactable: Interactable: ## If set, interaction is triggered by right clicking it, instead of using [member interaction_area] and [member action_trigger].
+@export var interactable: Interactable: ## if set, interaction is triggered by right clicking it, instead of using [member interaction_area] and [member action_trigger].
 	set(value):
 		interactable = value
 		update_configuration_warnings()
-@export var on_leaving: Array[State] ## States to enable on exiting the area.
-@export var action_trigger := "" ## The input action (as in the Input Map) that will trigger the interaction. Leave empty to trigger on area entered.
-@export_enum("Pressed", "Released") var action_mode := "Pressed" ## Determines the action mode for the input action.
+@export var on_leaving: Array[State] ## states to enable on exiting the area.
+@export var action_trigger := "" ## the input action (as in the input map) that will trigger the interaction. leave empty to trigger on area entered.
+@export_enum("Pressed", "Released") var action_mode := "Pressed" ## determines the action mode for the input action.
 @export_category("Conditions")
-@export var conditions: Array[Check] = []: ## A list of conditions to met in order to trigger the interaction.
+@export var conditions: Array[Check] = []: ## a list of conditions to met in order to trigger the interaction.
 	set(value):
 		conditions = value
 		notify_property_list_changed()
-@export var on_condition_not_met: Dictionary[String, State] = {} ## Provide a state to enable if a certain condition is not met. Use the condition's resource_name as key of the Dictionary.
+@export var on_condition_not_met: Dictionary[String, State] = {} ## provide a state to enable if a certain condition is not met. use the condition's resource_name as key of the dictionary.
 @export_category("Settings")
-@export var one_shot := true ## If true, it can be interacted only once. Useful for chests or pickable items.
-@export var reset_delay := 0.2 ## Determines after how many seconds the interactable can be triggered again. It works only if [member one_shot] is disabled.
-@export_flags("Area:4", "Body:8", "Area and Body:12") var check = 4 ## Determines which elements the [member interaction_area] should check: only other areas, only bodies, or both.
+@export var one_shot := true ## if true, it can be interacted only once. useful for chests or pickable items.
+@export var reset_delay := 0.2 ## determines after how many seconds the interactable can be triggered again. it works only if [member one_shot] is disabled.
+@export_flags("Area:4", "Body:8", "Area and Body:12") var check = 4 ## determines which elements the [member interaction_area] should check: only other areas, only bodies, or both.
 
 var entity: CharacterEntity
 var interacting := false
@@ -43,7 +43,7 @@ func _ready() -> void:
 			interaction_area.body_entered.connect(func(_body): _set_entity(_body))
 			interaction_area.body_exited.connect(func(_body): _reset_entity())
 
-## Whether the interaction can be triggered (conditions excluded, as they can give feedback when not met).
+## whether the interaction can be triggered (conditions excluded, as they can give feedback when not met).
 func is_available() -> bool:
 	return active and not interacting
 
@@ -89,8 +89,8 @@ func _can_interact() -> bool:
 		return false
 	for condition: Check in conditions.filter(func(_check: Check): return !_check.disabled):
 		if interactable and condition is CheckDirection:
-			continue # The entity always turns towards what it interacts with.
-		if !condition.check(entity): # Condition not met
+			continue # the entity always turns towards what it interacts with.
+		if !condition.check(entity): # condition not met
 			if on_condition_not_met.has(condition.resource_name):
 				on_condition_not_met[condition.resource_name].enable()
 			return false

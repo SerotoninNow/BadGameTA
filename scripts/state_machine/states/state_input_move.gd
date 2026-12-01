@@ -1,24 +1,24 @@
-## Moves an entity to the position clicked by the player, walking around obstacles.
-## Right clicking an Interactable moves the entity to it and interacts.
+## moves an entity to the position clicked by the player, walking around obstacles.
+## right clicking an interactable moves the entity to it and interacts.
 class_name StateInputMove
 extends StateEntity
 
 const ClickPathFinder = preload("res://scripts/click_path_finder.gd")
-const MIN_PROGRESS := 1.0 ## Pixels the entity must get closer by to not be considered stuck.
-const MAX_RETRIES := 3 ## How many times to look for another path when stuck, before giving up.
+const MIN_PROGRESS := 1.0 ## pixels the entity must get closer by to not be considered stuck.
+const MAX_RETRIES := 3 ## how many times to look for another path when stuck, before giving up.
 
 @export var run_speed_increment := 1.5
-@export var arrive_distance := 0.5 ## The entity stops when it is at least this close to the clicked position.
-@export var stuck_time := 0.25 ## Seconds without progress (e.g. because something moved in the way) before looking for another path.
+@export var arrive_distance := 0.5 ## the entity stops when it is at least this close to the clicked position.
+@export var stuck_time := 0.25 ## seconds without progress (e.g. because something moved in the way) before looking for another path.
 
-var destination := Vector2.ZERO ## The clicked position.
+var destination := Vector2.ZERO ## the clicked position.
 var has_destination := false
 
 var _path_finder := ClickPathFinder.new()
 var _path := PackedVector2Array()
 var _path_index := 0
 var _needs_path := false
-var _interact_target: Interactable ## What to interact with, once reached.
+var _interact_target: Interactable ## what to interact with, once reached.
 var _retries := 0
 var _closest_distance := INF
 var _time_without_progress := 0.0
@@ -54,13 +54,13 @@ func physics_update(delta):
 		_advance(delta)
 	if has_destination:
 		entity.move_towards(_path[_path_index])
-		# Don't go past the target in the last step.
+		# don't go past the target in the last step.
 		entity.velocity = entity.velocity.limit_length(entity.global_position.distance_to(_path[_path_index]) / delta)
 	else:
 		entity.stop()
 		_interact_with_target()
 
-## Whether the target is close enough, so there's no need to walk any further.
+## whether the target is close enough, so there's no need to walk any further.
 func _can_interact() -> bool:
 	return is_instance_valid(_interact_target) and _interact_target.is_available() and _interact_target.is_in_reach(entity)
 
@@ -70,7 +70,7 @@ func _interact_with_target():
 		entity.face_towards(target.global_position)
 		_interact_target = null
 		target.interact(entity)
-	_interact_target = null # Arrived, or unable to get any closer.
+	_interact_target = null # arrived, or unable to get any closer.
 
 func _set_destination(position: Vector2):
 	destination = position
@@ -99,11 +99,11 @@ func _reset_progress():
 	_closest_distance = INF
 	_time_without_progress = 0.0
 
-## Goes through the points of the path, until arrived or unable to get any closer.
+## goes through the points of the path, until arrived or unable to get any closer.
 func _advance(delta: float):
 	var distance = entity.global_position.distance_to(_path[_path_index])
 	if _path_index < _path.size() - 1:
-		# Turn one step before the corner, to keep the speed constant.
+		# turn one step before the corner, to keep the speed constant.
 		if distance <= entity.max_speed * entity.speed_multiplier * delta:
 			_path_index += 1
 			_reset_progress()

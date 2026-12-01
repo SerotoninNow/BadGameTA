@@ -1,5 +1,5 @@
 extends State
-##Prints a debug message to the terminal.
+##prints a debug message to the terminal.
 class_name StateDebug
 
 @export_multiline var message := ""

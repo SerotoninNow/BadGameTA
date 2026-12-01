@@ -1,19 +1,19 @@
 @icon("../icons/State.svg")
 extends Node
-##Base class for all states.
+##base class for all states.
 class_name State
 
 @export_group("Settings")
-@export var delay_start := Vector2.ZERO ## If greater than 0, waits for N seconds before enabling the state, where N is a random value between the minimum (x) and maximum (y) range.
-@export var disabled := false ## Set to true to avoid processing this state.
+@export var delay_start := Vector2.ZERO ## if greater than 0, waits for n seconds before enabling the state, where n is a random value between the minimum (x) and maximum (y) range.
+@export var disabled := false ## set to true to avoid processing this state.
 @export_category("Advance")
-## States to enable when this state completes (calling the `complete()` method) or when the Await Timer times out.[br]
-## In a [i]StateInteract[/i], these are the states activated when the interaction is triggered.
+## states to enable when this state completes (calling the `complete()` method) or when the await timer times out.[br]
+## in a [i]stateinteract[/i], these are the states activated when the interaction is triggered.
 @export var on_completion: Array[State]
 @export_group("Await Timer")
-@export var delay_completion := Vector2.ZERO ## If greater than 0, waits for N seconds before completing the state, where N is a random value between the minimum (x) and maximum (y) range.
+@export var delay_completion := Vector2.ZERO ## if greater than 0, waits for n seconds before completing the state, where n is a random value between the minimum (x) and maximum (y) range.
 
-var active := false: ## Indicates whether the state is currently active and being processed by the StateMachine.
+var active := false: ## indicates whether the state is currently active and being processed by the statemachine.
 	set(value):
 		active = value
 		if !Engine.is_editor_hint():
@@ -34,7 +34,7 @@ func _enter_tree():
 	if disabled:
 		active = false
 
-func enable(params = null, sender = null): ## Enables this state.
+func enable(params = null, sender = null): ## enables this state.
 	if params:
 		state_machine.params = params
 	state_machine.enable_state(self, sender)
@@ -42,7 +42,7 @@ func enable(params = null, sender = null): ## Enables this state.
 		await _start_timer(delay_completion).timeout
 		_enable_on_completion(params)
 
-func disable(): ## Disables this state.
+func disable(): ## disables this state.
 	if state_machine:
 		state_machine.disable_state(self)
 

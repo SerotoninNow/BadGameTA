@@ -1,4 +1,4 @@
-# Save and load the game using the text or binary resource format.
+# save and load the game using the text or binary resource format.
 extends Resource
 class_name SaveFileManager
 
@@ -19,6 +19,6 @@ static func load_save_file() -> Resource:
 	return SaveFileManager.new()
 
 static func get_save_file_path() -> String:
-	# This check allows to save and load a text resource in debug builds and a binary resource in the released project.
+	# this check allows to save and load a text resource in debug builds and a binary resource in the released project.
 	var extension := ".tres" if OS.is_debug_build() else ".res"
 	return Const.SAVE_FILE_BASE_PATH + extension

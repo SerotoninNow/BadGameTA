@@ -1,18 +1,18 @@
 @tool
 @icon("../icons/StateCallable.svg")
-##Call a method by name from any node.
+##call a method by name from any node.
 class_name StateCallable
 extends State
 
-@export var node: Node ## The target node on which the method will be called.
-@export var node_path: String ## An alternative way to reference the target node via a NodePath.
-@export var method_name: String ## The name of the method to invoke on the target node.
-@export var method_params: Array[Variant] = [] ## An array of parameters to pass when calling the method.
-@export var send_statemachine_params := true: ## If true, method calls will include parameters from the state machine.
+@export var node: Node ## the target node on which the method will be called.
+@export var node_path: String ## an alternative way to reference the target node via a nodepath.
+@export var method_name: String ## the name of the method to invoke on the target node.
+@export var method_params: Array[Variant] = [] ## an array of parameters to pass when calling the method.
+@export var send_statemachine_params := true: ## if true, method calls will include parameters from the state machine.
 	set(value):
 		send_statemachine_params = value
 		notify_property_list_changed()
-@export var await_signal_to_complete := "" ## If set, the state will wait for this signal to be emitted on the target node before completing.
+@export var await_signal_to_complete := "" ## if set, the state will wait for this signal to be emitted on the target node before completing.
 
 func enter():
 	if !_check_node():
@@ -57,7 +57,7 @@ func _validate_property(property: Dictionary) -> void:
 			property.usage = PROPERTY_USAGE_NONE
 	if property.name == "node":
 		if !node_path.is_empty():
-			property.usage = PROPERTY_USAGE_NONE ## Hide the 'node' property if 'node_path' is set.
+			property.usage = PROPERTY_USAGE_NONE ## hide the 'node' property if 'node_path' is set.
 	if property.name == "node_path":
 		if node != null:
-			property.usage = PROPERTY_USAGE_NONE ## Hide the 'node_path' property if 'node' is set.
+			property.usage = PROPERTY_USAGE_NONE ## hide the 'node_path' property if 'node' is set.

@@ -1,8 +1,8 @@
 extends Marker2D
-## Manage player instantiation in a level.
+## manage player instantiation in a level.
 
-@export var player_scene: PackedScene ## Reference to the player scene.
-@export_range(1, 4) var player_id := 1 ## The player id.
+@export var player_scene: PackedScene ## reference to the player scene.
+@export_range(1, 4) var player_id := 1 ## the player id.
 
 @onready var parent = get_parent()
 

@@ -1,18 +1,18 @@
 @tool
 @icon("./icons/StateMachine.svg")
 extends Node
-## The primary controller for managing states. States should be added as child nodes of the StateMachine.
+## the primary controller for managing states. states should be added as child nodes of the statemachine.
 class_name StateMachine
 
 @export_category("Config")
-@export var current_state: State = null: ## The currently active state. You can also define the initial state of the StateMachine here.
+@export var current_state: State = null: ## the currently active state. you can also define the initial state of the statemachine here.
 	set(value):
 		current_state = value
 		current_state_name = current_state.name if current_state else StringName()
 		update_configuration_warnings()
-@export var start_delay := Vector2.ZERO ## If greater than 0, waits for N seconds before starting the StateMachine, where N is a random value between the minimum (x) and maximum (y) range.
-@export var disabled := false ## Controls whether to disable this StateMachine.
-@export var debug := false ## Logs state changes to the terminal.
+@export var start_delay := Vector2.ZERO ## if greater than 0, waits for n seconds before starting the statemachine, where n is a random value between the minimum (x) and maximum (y) range.
+@export var disabled := false ## controls whether to disable this statemachine.
+@export var debug := false ## logs state changes to the terminal.
 
 @onready var n_of_states = get_child_count()
 
@@ -112,13 +112,13 @@ func _handle_input_states(event):
 		if state.active:
 			state.handle_input(event)
 
-## Used to load the state machine data (from a save file).
+## used to load the state machine data (from a save file).
 func receive_data(data: DataState):
 	if data:
 		var state_node: State = get_child(data.state_index)
 		state_node.enable(params)
 
-## Get the state machine data to save.
+## get the state machine data to save.
 func get_data() -> DataState:
 	var data = DataState.new()
 	data.state_index = current_state.get_index()

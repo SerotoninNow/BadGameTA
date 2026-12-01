@@ -1,5 +1,5 @@
 extends State
-##Applies a material to a Sprite2D.
+##applies a material to a sprite2d.
 class_name StateMaterial
 
 @export var sprite: Sprite2D = null

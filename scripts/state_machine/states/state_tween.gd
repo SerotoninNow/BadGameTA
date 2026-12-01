@@ -1,11 +1,11 @@
-## This state animates a property of a Node2D using a Tween.
+## this state animates a property of a node2d using a tween.
 class_name StateTween
 extends State
 
-@export var object: Node2D ## The object to animate.
-@export var tweens: Array[TweenData] ## The tweens to apply.
-@export var parallel := true ## If true, the tweens will be applied in parallel.
-@export var loops := 1 ## The number of times the tween will be repeated.
+@export var object: Node2D ## the object to animate.
+@export var tweens: Array[TweenData] ## the tweens to apply.
+@export var parallel := true ## if true, the tweens will be applied in parallel.
+@export var loops := 1 ## the number of times the tween will be repeated.
 
 var available_tweens: Array[TweenData]
 

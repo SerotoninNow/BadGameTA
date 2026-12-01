@@ -1,5 +1,5 @@
-## A resource that defines directional values and their mappings.  
-## Provides utility functions for converting between direction names, vectors, and values.
+## a resource that defines directional values and their mappings.  
+## provides utility functions for converting between direction names, vectors, and values.
 class_name Direction
 extends Resource
 

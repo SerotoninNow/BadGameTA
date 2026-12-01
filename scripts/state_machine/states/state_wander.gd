@@ -1,9 +1,9 @@
 extends StateEntity
-##Makes an entity wander around randomly.
+##makes an entity wander around randomly.
 class_name StateWander
 
-## The time range (min: x, max: y) for changing the entity's wandering direction.  
-## A new direction is chosen after a random duration within this range.  
+## the time range (min: x, max: y) for changing the entity's wandering direction.  
+## a new direction is chosen after a random duration within this range.  
 @export var wander_time_range: = Vector2.ZERO  
 
 var wander_time: float

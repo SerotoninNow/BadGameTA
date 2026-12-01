@@ -1,13 +1,13 @@
 @icon("res://icons/Transfer.svg")
 extends Node2D
-##Transfers an entity to a different level or position.
+##transfers an entity to a different level or position.
 class_name Transfer
 
-@export_file("*.tscn") var level_path = "" ## Leave empty to transfer inside the same level.
-@export var destination_name: String = "" ## The name of the destnation. NOTE: destination must be in the "destination" group.
+@export_file("*.tscn") var level_path = "" ## leave empty to transfer inside the same level.
+@export var destination_name: String = "" ## the name of the destnation. note: destination must be in the "destination" group.
 @export_category("Destination settings")
-## Force the player to face this direction upon arriving to this destination. [br]
-## Leave empty to keep the same facing direction.
+## force the player to face this direction upon arriving to this destination. [br]
+## leave empty to keep the same facing direction.
 @export var direction: Direction
 
 func _ready() -> void:

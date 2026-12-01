@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/popups/ad_window.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/popups/popup_title_bar.tscn" id="title_bar"]
+[ext_resource type="Texture2D" path="res://ui/popup/window_body.png" id="window_body"]
+[ext_resource type="Texture2D" path="res://ui/popup/frame_sunken.png" id="frame_sunken"]
+[ext_resource type="Texture2D" path="res://ui/ads/wide/pizza_time.png" id="ad"]
+[ext_resource type="Texture2D" path="res://ui/popup/close_x.png" id="close_x"]
+[ext_resource type="Texture2D" path="res://ui/popup/close_x_pressed.png" id="close_x_pressed"]
+[ext_resource type="FontFile" path="res://ui/fonts/w95fa.woff2" id="font"]
+
+[sub_resource type="StyleBoxTexture" id="s_window_body"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("window_body")
+texture_margin_left = 4.0
+texture_margin_top = 0.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="s_frame_sunken"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("frame_sunken")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[node name="AdWindow" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("script")
+
+[node name="Window" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+theme_override_constants/separation = 0
+
+[node name="TitleBar" parent="Window" instance=ExtResource("title_bar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Body" type="PanelContainer" parent="Window"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("s_window_body")
+
+[node name="Content" type="VBoxContainer" parent="Window/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Frame" type="PanelContainer" parent="Window/Body/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("s_frame_sunken")
+
+[node name="Ad" type="TextureRect" parent="Window/Body/Content/Frame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(252, 124)
+layout_mode = 2
+mouse_filter = 0
+texture = ExtResource("ad")
+expand_mode = 1
+
+[node name="Counter" type="ColorRect" parent="Window/Body/Content/Frame/Ad"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="CounterLabel" type="Label" parent="Window/Body/Content/Frame/Ad/Counter"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="TextureButton" parent="Window/Body/Content/Frame/Ad"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 14.0
+focus_mode = 0
+texture_normal = ExtResource("close_x")
+texture_pressed = ExtResource("close_x_pressed")

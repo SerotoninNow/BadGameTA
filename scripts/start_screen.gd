@@ -2,7 +2,7 @@ class_name StartScreen extends Control
 
 const CREDITS_SCREEN = preload("res://scenes/menus/credits_screen.tscn")
 
-@export_file("*.tscn") var start_level = "" ## The level from which the game starts when starting a new game.
+@export_file("*.tscn") var start_level = "" ## the level from which the game starts when starting a new game.
 
 var user_prefs: UserPrefs
 

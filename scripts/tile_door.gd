@@ -1,16 +1,16 @@
 class_name TileDoor
 extends TileMapLayer
-## A door made of a single tile, that swaps between its open and closed version.
-## Tiles are found by their "label" custom data.
+## a door made of a single tile, that swaps between its open and closed version.
+## tiles are found by their "label" custom data.
 
-signal opened ## Emitted when the door opens. Connect a sound here.
-signal closed ## Emitted when the door closes. Connect a sound here.
+signal opened ## emitted when the door opens. connect a sound here.
+signal closed ## emitted when the door closes. connect a sound here.
 
 @export var open_tile := "Brown door open"
 @export var closed_tile := "Brown door closed"
-@export var cell := Vector2i.ZERO ## The bottom-left cell of the closed door.
+@export var cell := Vector2i.ZERO ## the bottom-left cell of the closed door.
 @export var starts_open := false
-@export var auto_close_delay := 0.0 ## If greater than 0, a door that starts open closes after this many seconds.
+@export var auto_close_delay := 0.0 ## if greater than 0, a door that starts open closes after this many seconds.
 
 var is_open := false
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 	_draw_door()
 	if starts_open and auto_close_delay > 0.0:
 		if SceneManager._loading_in_progress:
-			await SceneManager.load_complete # Wait for the screen to fade in.
+			await SceneManager.load_complete # wait for the screen to fade in.
 		await get_tree().create_timer(auto_close_delay, false).timeout
 		close()
 
@@ -44,7 +44,7 @@ func _draw_door() -> void:
 		for j in source.get_tiles_count():
 			var coords := source.get_tile_id(j)
 			if source.get_tile_data(coords, 0).get_custom_data("label") == label:
-				# The open door is one row taller, as it swings into the room.
+				# the open door is one row taller, as it swings into the room.
 				set_cell(cell + Vector2i(0, 1 if is_open else 0), source_id, coords)
 				return
 	push_warning("%s: no tile labeled '%s'." % [get_path(), label])

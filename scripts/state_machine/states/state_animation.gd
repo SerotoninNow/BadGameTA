@@ -1,7 +1,7 @@
 @tool
 @icon("../icons/StateAnimation.svg")
 extends State
-##Starts an animation from AnimationPlayer or AnimationTree.
+##starts an animation from animationplayer or animationtree.
 class_name StateAnimation
 
 @export var animation_player: AnimationPlayer:

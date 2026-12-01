@@ -1,5 +1,5 @@
 extends StateEntity
-##Stops an entity.
+##stops an entity.
 class_name StateIdle
 
 @export var disable_entity := false

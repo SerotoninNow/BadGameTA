@@ -1,9 +1,9 @@
 @tool
-## The HurtBox is an Area2D that can be used to detect collisions with HitBoxes and apply damage to the entities that own them.
+## the hurtbox is an area2d that can be used to detect collisions with hitboxes and apply damage to the entities that own them.
 class_name HurtBox
 extends Area2D
 
-@export var health_controller: HealthController ## The HealthController that handles this entity hp.
+@export var health_controller: HealthController ## the healthcontroller that handles this entity hp.
 
 func _init() -> void:
 	monitorable = false

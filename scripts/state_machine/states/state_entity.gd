@@ -1,9 +1,9 @@
 @icon("../icons/StateEntity.svg")
-##Base class for all entity states.
+##base class for all entity states.
 class_name StateEntity
 extends State
 
-var entity: CharacterEntity ##The entity to apply this state. If left empty and this state is child of a CharacterEntity, that entity will be taken.
+var entity: CharacterEntity ##the entity to apply this state. if left empty and this state is child of a characterentity, that entity will be taken.
 var entity_name := ""
 
 func enter() -> void:

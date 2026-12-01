@@ -1,8 +1,8 @@
 extends CanvasLayer
-## A box in the middle of the screen asking to confirm an action. Yes and No swap places randomly.
-## Available everywhere as ConfirmBox:
+## a box in the middle of the screen asking to confirm an action. yes and no swap places randomly.
+## available everywhere as confirmbox:
 ## [codeblock]
-## if await ConfirmBox.ask("Open the fridge?"):
+## if await confirmbox.ask("open the fridge?"):
 ##     open_fridge()
 ## [/codeblock]
 
@@ -22,8 +22,8 @@ func _ready() -> void:
 	PopupTrigger.watch(yes_button)
 	PopupTrigger.watch(no_button)
 
-## Shows the box and waits for an answer. Returns true for yes.
-## The game is paused meanwhile. If the box is already open, waits for its turn.
+## shows the box and waits for an answer. returns true for yes.
+## the game is paused meanwhile. if the box is already open, waits for its turn.
 func ask(text: String) -> bool:
 	while visible:
 		await answered

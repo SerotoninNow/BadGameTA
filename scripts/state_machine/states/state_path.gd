@@ -1,10 +1,10 @@
 @icon("../icons/StatePath.svg")
 extends StateEntity
-##Makes an entity follow a path defined in a Path2D node.
+##makes an entity follow a path defined in a path2d node.
 class_name StatePath
 
 @export var path: Path2D
-@export var repeats := 0 ## Repeat the path N times. Leave 0 to repeat indefinitely.
+@export var repeats := 0 ## repeat the path n times. leave 0 to repeat indefinitely.
 @export var distance_threshold := 2.0
 
 @onready var path_curve = path.curve

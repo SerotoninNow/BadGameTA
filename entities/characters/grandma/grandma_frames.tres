@@ -1,13 +1,13 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b6p05lt3nqv6h"]
 
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/hurt.png" id="1_l0cnl"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/idle.png" id="2_wopv5"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/interact.png" id="3_b2quv"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/jump.png" id="4_lby31"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/punch.png" id="5_cruuf"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/rotate.png" id="6_2wifm"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/run.png" id="7_e8osh"]
-[ext_resource type="Texture2D" path="res://entities/characters/grandma/walk.png" id="8_7kp7n"]
+[ext_resource type="Texture2D" uid="uid://bqrqhvam7twsn" path="res://entities/characters/grandma/hurt.png" id="1_l0cnl"]
+[ext_resource type="Texture2D" uid="uid://e1gum8nw21y" path="res://entities/characters/grandma/idle.png" id="2_wopv5"]
+[ext_resource type="Texture2D" uid="uid://baukav8q38kqr" path="res://entities/characters/grandma/interact.png" id="3_b2quv"]
+[ext_resource type="Texture2D" uid="uid://dbu58qxmm2iub" path="res://entities/characters/grandma/jump.png" id="4_lby31"]
+[ext_resource type="Texture2D" uid="uid://bcyhq0jnbcqgp" path="res://entities/characters/grandma/punch.png" id="5_cruuf"]
+[ext_resource type="Texture2D" uid="uid://b7kvvam860ynr" path="res://entities/characters/grandma/rotate.png" id="6_2wifm"]
+[ext_resource type="Texture2D" uid="uid://d3bivkj2s6uif" path="res://entities/characters/grandma/run.png" id="7_e8osh"]
+[ext_resource type="Texture2D" uid="uid://cf7s13ve3v04n" path="res://entities/characters/grandma/walk.png" id="8_7kp7n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cxxgv"]
 atlas = ExtResource("1_l0cnl")

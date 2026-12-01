@@ -1,7 +1,7 @@
 @tool
 @icon("../icons/StateNavigation.svg")
 extends StateEntity
-## Makes an entity follow a target using navigation. Requires a NavigationAgent2D.
+## makes an entity follow a target using navigation. requires a navigationagent2d.
 class_name StateNavigation
 
 @export var navigation_agent: NavigationAgent2D

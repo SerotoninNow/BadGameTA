@@ -4,6 +4,7 @@
 
 - **Character Templates Pack** by [ErisEsra()](https://erisesra.itch.io/character-templates-pack). Used for the player, and recolored for Grandma.
 - **Pixel Interior – Living Room & Kitchen** by [bitglow](https://bitglow.itch.io/pixelinterior-livingroomkitchen), © 2025 Bitglow, under the Bitglow Asset License. Used for the kitchen, with the tiles rearranged into sorted sheets.
+- **Free Billboards and Advertising Pixel Art** by [CraftPix.net](https://craftpix.net/freebies/free-billboards-and-advertising-pixel-art/), under the [CraftPix license](https://craftpix.net/file-licenses/). A selection of the ads is used.
 
 ## Fonts
 

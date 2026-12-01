@@ -25,7 +25,7 @@ func _unhandled_key_input(event: InputEvent):
 			KEY_3:
 				_restore_player_health()
 
-## Disables/enables players CollisionShape2D, allowing them to pass through anything.
+## disables/enables players collisionshape2d, allowing them to pass through anything.
 func _set_player_ghost():
 	for player in Globals.get_players():
 		var coll: CollisionShape2D = player.get_node_or_null("CollisionShape2D")
@@ -38,12 +38,12 @@ func _toggle_screen_view():
 		if player.health_controller.hp_bar:
 			player.health_controller.hp_bar.visible = player.visible
 
-## Fully restore players health.
+## fully restore players health.
 func _restore_player_health():
 	for player: PlayerEntity in Globals.get_players():
 		player.health_controller.change_hp(player.health_controller.max_hp - player.health_controller.hp)
 
-## Set players velocity to zero.
+## set players velocity to zero.
 func _reset_player_velocity():
 	for player in Globals.get_players():
 		player.velocity = Vector2.ZERO

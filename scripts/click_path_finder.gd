@@ -1,17 +1,17 @@
-## Finds a walkable path for an entity, by testing where its collision shape fits.
-## It relies on physics rather than on the navigation mesh, so it needs no setup in levels
+## finds a walkable path for an entity, by testing where its collision shape fits.
+## it relies on physics rather than on the navigation mesh, so it needs no setup in levels
 ## and takes account of walls, water, props, closed doors and other characters.
 extends RefCounted
 
-const CELL := 16.0 ## Half a tile, aligned with the tilemap.
-const MARGIN := 40 ## How many cells around the entity and the target can be used to find a way around obstacles.
-const MAX_CELLS := 120 ## Maximum width and height of the searched area, in cells.
+const CELL := 16.0 ## half a tile, aligned with the tilemap.
+const MARGIN := 40 ## how many cells around the entity and the target can be used to find a way around obstacles.
+const MAX_CELLS := 120 ## maximum width and height of the searched area, in cells.
 
 var _space: PhysicsDirectSpaceState2D
 var _query := PhysicsShapeQueryParameters2D.new()
 var _shape_transform: Transform2D
 
-## Returns the points to walk through, excluding the starting position.
+## returns the points to walk through, excluding the starting position.
 func find_path(entity: CharacterBody2D, target: Vector2) -> PackedVector2Array:
 	var collider: CollisionShape2D = entity.get_node("CollisionShape2D")
 	_space = entity.get_world_2d().direct_space_state
@@ -30,7 +30,7 @@ func find_path(entity: CharacterBody2D, target: Vector2) -> PackedVector2Array:
 	var points := grid.get_point_path(start_cell, end_cell, true)
 	if points.is_empty():
 		return points
-	# Walk to the exact target rather than to the center of its cell, when possible.
+	# walk to the exact target rather than to the center of its cell, when possible.
 	if _fits(target) and _is_clear(points[-1], target):
 		points.append(target)
 	return _smooth(start, points)
@@ -53,7 +53,7 @@ func _build_grid(start: Vector2, target: Vector2) -> AStarGrid2D:
 				grid.set_point_solid(Vector2i(x, y))
 	return grid
 
-## The entity can stand in a spot whose cell is blocked (e.g. against a wall): start from a free cell it can reach.
+## the entity can stand in a spot whose cell is blocked (e.g. against a wall): start from a free cell it can reach.
 func _closest_free_cell(grid: AStarGrid2D, cell: Vector2i, position: Vector2) -> Vector2i:
 	var best := cell
 	var best_distance := INF
@@ -69,7 +69,7 @@ func _closest_free_cell(grid: AStarGrid2D, cell: Vector2i, position: Vector2) ->
 		grid.set_point_solid(cell, false)
 	return best
 
-## Removes the points that can be skipped by walking in a straight line.
+## removes the points that can be skipped by walking in a straight line.
 func _smooth(start: Vector2, points: PackedVector2Array) -> PackedVector2Array:
 	var path := PackedVector2Array()
 	var from := start

@@ -1,7 +1,7 @@
 @tool
 extends Area2D
 class_name InteractionArea
-## Adds a pre-configured Area2D, ready to be set as an interaction_area in a StateInteract.
+## adds a pre-configured area2d, ready to be set as an interaction_area in a stateinteract.
 
 func _init() -> void:
   monitorable = false

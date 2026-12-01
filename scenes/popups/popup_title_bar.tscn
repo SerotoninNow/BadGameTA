@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/popups/popup_title_bar.gd" id="script"]
+[ext_resource type="Texture2D" path="res://ui/popup/title_bar.png" id="bar"]
+[ext_resource type="FontFile" path="res://ui/fonts/w95fa.woff2" id="font"]
+
+[sub_resource type="StyleBoxTexture" id="style"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+texture = ExtResource("bar")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+
+[node name="PopupTitleBar" type="PanelContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(120, 24)
+theme_override_styles/panel = SubResource("style")
+script = ExtResource("script")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+text = "Pop-up"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

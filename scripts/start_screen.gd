@@ -1,5 +1,7 @@
 class_name StartScreen extends Control
 
+const CREDITS_SCREEN = preload("res://scenes/menus/credits_screen.tscn")
+
 @export_file("*.tscn") var start_level = "" ## The level from which the game starts when starting a new game.
 
 var user_prefs: UserPrefs
@@ -36,6 +38,15 @@ func _on_continue_button_up() -> void:
 
 func _on_settings_button_up() -> void:
 	Globals.open_settings_menu()
+
+func _on_credits_pressed() -> void:
+	var credits := CREDITS_SCREEN.instantiate()
+	credits.closed.connect(func():
+		%Credits.show()
+		%Credits.grab_focus()
+	)
+	add_child(credits)
+	%Credits.hide()
 
 func _on_quit_button_up() -> void:
 	get_tree().quit()

@@ -15,6 +15,7 @@ const DIRECTIONS: Array[Vector2] = [
 @export var outline_width := 2.0 ## in pixels.
 @export var reach := 48.0 ## how close the player must get in order to interact.
 @export_multiline var confirm_text := "" ## if set, a confirmation box with this text is shown before interacting.
+@export var enabled := true ## if false, it can't be hovered or interacted with.
 @export var on_interact: State ## optional state to enable on interaction. it receives the entity as a parameter.
 
 ## emitted when an entity interacts with this object.
@@ -55,7 +56,7 @@ func add_handler(state: StateInteract) -> void:
 	_handlers.append(state)
 
 func is_available() -> bool:
-	return _handlers.is_empty() or _handlers.any(func(state): return state.is_available())
+	return enabled and (_handlers.is_empty() or _handlers.any(func(state): return state.is_available()))
 
 func is_in_reach(entity: Node2D) -> bool:
 	return global_position.distance_to(entity.global_position) <= reach

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/quest/speech_box.gd" id="script"]
+[ext_resource type="Theme" path="res://ui/pixel_theme.tres" id="theme"]
+
+[node name="SpeechBox" type="CanvasLayer"]
+process_mode = 3
+layer = 35
+script = ExtResource("script")
+
+[node name="Screen" type="Control" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Panel" type="PanelContainer" parent="Screen"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 246.0
+offset_right = 570.0
+offset_bottom = 348.0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Screen/Panel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="Screen/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.227, 0.165, 1)
+
+[node name="Line" type="Label" parent="Screen/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2

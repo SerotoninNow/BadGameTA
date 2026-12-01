@@ -11,6 +11,7 @@ const CREDITS := [
 	]],
 	["Fonts", [
 		["W95FA", "MadeByArne", "https://www.dafont.com/madebyarne.d9142"],
+		["Liberation Serif", "Red Hat and Google", "https://github.com/liberationfonts/liberation-fonts"],
 	]],
 	["Code", [
 		["Godot Engine", "Juan Linietsky, Ariel Manzur and contributors", "https://godotengine.org/license"],

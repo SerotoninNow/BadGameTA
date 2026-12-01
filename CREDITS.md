@@ -9,6 +9,7 @@
 ## Fonts
 
 - **W95FA** by [MadeByArne](https://www.dafont.com/madebyarne.d9142), under the SIL Open Font License ([license file](ui/fonts/W95FA-OFL.txt)).
+- **Liberation Serif** by [Red Hat and Google](https://github.com/liberationfonts/liberation-fonts), under the SIL Open Font License ([license file](ui/fonts/LiberationSerif-OFL.txt)). Used for the ending.
 
 ## Code
 

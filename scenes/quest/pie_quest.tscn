@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/quest/pie_quest.gd" id="script"]
+[ext_resource type="Script" path="res://components/interactable.gd" id="interactable"]
+[ext_resource type="Texture2D" path="res://tilesets/pixelinterior_LRK_v1.1/sorted/08_kitchen_stoves.png" id="stove"]
+[ext_resource type="Texture2D" path="res://tilesets/pixelinterior_LRK_v1.1/sorted/10_fridges.png" id="fridge"]
+[ext_resource type="Texture2D" path="res://scenes/quest/counter.png" id="counter"]
+[ext_resource type="Texture2D" path="res://tilesets/pixelinterior_LRK_v1.1/sorted/11_tables.png" id="table"]
+[ext_resource type="PackedScene" path="res://scenes/quest/recipe.tscn" id="recipe"]
+[ext_resource type="PackedScene" path="res://scenes/quest/speech_box.tscn" id="speech_box"]
+[ext_resource type="Script" path="res://scenes/quest/oven_videos.gd" id="videos"]
+
+[sub_resource type="RectangleShape2D" id="Oven"]
+size = Vector2(32, 46)
+
+[sub_resource type="RectangleShape2D" id="Fridge"]
+size = Vector2(28, 60)
+
+[sub_resource type="RectangleShape2D" id="Counter"]
+size = Vector2(64, 46)
+
+[sub_resource type="RectangleShape2D" id="Table"]
+size = Vector2(48, 34)
+
+[node name="PieQuest" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("script")
+
+[node name="OvenSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(380, 89)
+texture = ExtResource("stove")
+offset = Vector2(0, -17)
+region_enabled = true
+region_rect = Rect2(16, 128, 32, 48)
+
+[node name="Oven" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
+unique_name_in_owner = true
+position = Vector2(380, 89)
+script = ExtResource("interactable")
+sprite = NodePath("../OvenSprite")
+outline_width = 1.0
+reach = 48
+confirm_text = "Preheat the oven?"
+
+[node name="Shape" type="CollisionShape2D" parent="Oven"]
+position = Vector2(0, -17)
+shape = SubResource("Oven")
+
+[node name="FridgeSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(252, 89)
+texture = ExtResource("fridge")
+offset = Vector2(0, -33)
+region_enabled = true
+region_rect = Rect2(16, 32, 32, 80)
+
+[node name="Fridge" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
+unique_name_in_owner = true
+position = Vector2(252, 89)
+script = ExtResource("interactable")
+sprite = NodePath("../FridgeSprite")
+outline_width = 1.0
+reach = 48
+confirm_text = "Take the ingredients out of the fridge?"
+
+[node name="Shape" type="CollisionShape2D" parent="Fridge"]
+position = Vector2(0, -33)
+shape = SubResource("Fridge")
+
+[node name="CounterSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(428, 89)
+texture = ExtResource("counter")
+offset = Vector2(0, -17)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 48)
+
+[node name="Counter" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
+unique_name_in_owner = true
+position = Vector2(428, 89)
+script = ExtResource("interactable")
+sprite = NodePath("../CounterSprite")
+outline_width = 1.0
+reach = 52
+confirm_text = "Put the ingredients on the counter?"
+
+[node name="Shape" type="CollisionShape2D" parent="Counter"]
+position = Vector2(0, -17)
+shape = SubResource("Counter")
+
+[node name="TableSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(372, 169)
+texture = ExtResource("table")
+offset = Vector2(0, -9)
+region_enabled = true
+region_rect = Rect2(240, 48, 48, 32)
+
+[node name="Table" type="Area2D" parent="." node_paths=PackedStringArray("sprite")]
+unique_name_in_owner = true
+position = Vector2(372, 169)
+script = ExtResource("interactable")
+sprite = NodePath("../TableSprite")
+outline_width = 1.0
+reach = 64
+confirm_text = "Give the pie to Grandma?"
+
+[node name="Shape" type="CollisionShape2D" parent="Table"]
+position = Vector2(0, -9)
+shape = SubResource("Table")
+
+[node name="Recipe" parent="." instance=ExtResource("recipe")]
+unique_name_in_owner = true
+
+[node name="SpeechBox" parent="." instance=ExtResource("speech_box")]
+unique_name_in_owner = true
+
+[node name="OvenVideos" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+layer = 40
+script = ExtResource("videos")

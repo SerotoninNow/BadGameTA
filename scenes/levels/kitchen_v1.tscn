@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/tile_door.gd" id="door"]
 [ext_resource type="PackedScene" uid="uid://dfxvfxqwdnh48" path="res://entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://entities/characters/grandma/grandma.tscn" id="grandma"]
+[ext_resource type="PackedScene" path="res://scenes/quest/pie_quest.tscn" id="quest"]
 
 [node name="KitchenV1" type="Node2D" unique_id=1788265678 groups=["level"]]
 y_sort_enabled = true
@@ -53,3 +54,7 @@ position = Vector2(180, 96)
 
 [node name="Grandma" parent="." instance=ExtResource("grandma")]
 position = Vector2(312, 168)
+
+[node name="PieQuest" parent="." node_paths=PackedStringArray("player", "grandma") instance=ExtResource("quest")]
+player = NodePath("../Player")
+grandma = NodePath("../Grandma")

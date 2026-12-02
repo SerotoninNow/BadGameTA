@@ -102,6 +102,7 @@ func _use_oven() -> void:
 ## not awaited, so that the player can walk around meanwhile.
 func _bake() -> void:
 	await %OvenVideos.play()
+	%Alarm.play()
 	_set_step(Step.TAKE_OUT)
 
 func _use_fridge() -> void:
@@ -137,7 +138,7 @@ func _make_pie() -> void:
 		await recipe.closed
 	view.queue_free()
 	_on_counter.queue_free()
-	_carry(_create_box("pie_raw", "Raw pie", Vector2(50, 20)))
+	_carry(_create_pie())
 	_set_step(Step.PUT_IN)
 	get_tree().paused = false
 

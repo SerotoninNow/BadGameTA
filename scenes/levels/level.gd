@@ -23,10 +23,8 @@ func get_data():
 
 ##internal - used by scenemanager to get data from the outgoing level.
 func receive_data(data):
-	if data.destination_name:
-		destination_name = data.destination_name
-	if data.player_id:
-		player_id = data.player_id
+	destination_name = data.get("destination_name", "")
+	player_id = data.get("player_id", 0)
 
 func clear_tilemap_layers():
 	if not tilemap_layers:

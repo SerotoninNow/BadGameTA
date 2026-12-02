@@ -29,7 +29,7 @@ var _in_bowl := 0
 
 func _ready() -> void:
 	for i in 2:
-		var bowl := Draggable.create_item("bowl_empty", "Bowl", Rect2(276, 56 + i * 150, 112, 112))
+		var bowl := Draggable.create_item("bowl%d_empty" % (i + 1), "Bowl", Rect2(276, 56 + i * 150, 112, 112))
 		bowl.draggable = false
 		bowl.dropped.connect(_on_bowl_dropped)
 		table.add_child(bowl)
@@ -60,6 +60,14 @@ func _add_item(id: String, text: String, spot: Rect2) -> void:
 	table.add_child(item)
 	_items.append(item)
 
+## the name of a bowl's image: bowl1 is for the crust, bowl2 for the top crust.
+## until there's an image of the ingredients in the bowl, the empty bowl is shown.
+func _bowl_id(bowl: Draggable, state: String) -> String:
+	var id := "bowl%d_%s" % [_bowls.find(bowl) + 1, state]
+	if state == "mix" and not ResourceLoader.exists(AssetBox.FOLDER + id + ".png"):
+		id = id.replace("_mix", "_empty")
+	return id
+
 func _get_bowl() -> Draggable:
 	return _bowls[0] if step == Step.CRUST else _bowls[1]
 
@@ -82,9 +90,9 @@ func _on_item_dropped(item: Draggable, point: Vector2) -> void:
 		return
 	_in_bowl += 1
 	if _in_bowl < INGREDIENTS.size():
-		target.set_asset("bowl_mix", "Bowl %d/%d" % [_in_bowl, INGREDIENTS.size()])
+		target.set_asset(_bowl_id(target, "mix"), "Bowl %d/%d" % [_in_bowl, INGREDIENTS.size()])
 	else:
-		target.set_asset("bowl_dough", "Bowl of dough")
+		target.set_asset(_bowl_id(target, "dough"), "Bowl of dough")
 		_get_bowl().draggable = true
 
 func _on_bowl_dropped(bowl: Draggable, point: Vector2) -> void:
@@ -95,7 +103,7 @@ func _on_bowl_dropped(bowl: Draggable, point: Vector2) -> void:
 	if not ok:
 		return
 	bowl.draggable = false
-	bowl.set_asset("bowl_empty", "Bowl")
+	bowl.set_asset(_bowl_id(bowl, "empty"), "Bowl")
 	step_done.emit()
 	if step == Step.CRUST:
 		_tin.set_asset("tin_crust", "Pie tin with crust")

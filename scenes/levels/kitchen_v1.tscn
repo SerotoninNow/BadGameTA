@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dfxvfxqwdnh48" path="res://entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://entities/characters/grandma/grandma.tscn" id="grandma"]
 [ext_resource type="PackedScene" path="res://scenes/quest/pie_quest.tscn" id="quest"]
+[ext_resource type="Texture2D" path="res://scenes/quest/assets/salt.png" id="salt"]
 
 [node name="KitchenV1" type="Node2D" unique_id=1788265678 groups=["level"]]
 y_sort_enabled = true
@@ -45,6 +46,13 @@ y_sort_enabled = true
 position = Vector2(-132, 0)
 tile_map_data = PackedByteArray("AAAnAAYABwAdABYAAAAbAAUABwAPABYAAAAdAAUABwAPAB8AAAAfAAUABwAWABcAAAAhAAUABwAPAB8AAAAjAAUABwAPAB8AAAAlAAUABwAIABcAAAAlAAEACQAIABQAAAAjAAEACQABABQAAAAhAAEACQAdAA4AAAAfAAEACQABABQAAAAdAAEACQAIAA4AAAAZAAUABwABAB8AAAAXAAUACgABAAIAAAAKAAIABQABAAIAAAAdAAoADAABABMAAAAeAAoACwAPAAMAAAAeAAsADAAWAA0AAAAhAAoADAAdAA0AAAAQABAADQAWAAIAAAAMABIADQAIAAMAAAAKAAsADwAIAB0AAAANAAsADwAPAB0AAAAOAAsADwABAB0AAAAJABAADQAIAAgAAAAJABMAFAAPAAIAAAAnABMAFAAPAAIAAAAfAAkAFAAWAAIAAAA=")
 tile_set = ExtResource("1_4r1su")
+
+[node name="Salt" type="Sprite2D" parent="."]
+texture_filter = 2
+position = Vector2(146, 74)
+scale = Vector2(0.333, 0.333)
+texture = ExtResource("salt")
+offset = Vector2(0, -30)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(260, 164)

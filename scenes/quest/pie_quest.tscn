@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/quest/recipe.tscn" id="recipe"]
 [ext_resource type="PackedScene" path="res://scenes/quest/speech_box.tscn" id="speech_box"]
 [ext_resource type="Script" path="res://scenes/quest/oven_videos.gd" id="videos"]
+[ext_resource type="AudioStream" path="res://scenes/quest/assets/pie_alarm.mp3" id="alarm"]
 
 [sub_resource type="RectangleShape2D" id="Oven"]
 size = Vector2(32, 46)
@@ -121,3 +122,9 @@ unique_name_in_owner = true
 process_mode = 3
 layer = 40
 script = ExtResource("videos")
+
+[node name="Alarm" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+stream = ExtResource("alarm")
+bus = &"SFX"

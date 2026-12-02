@@ -5,7 +5,7 @@ extends CanvasLayer
 const DURATION := 13.0
 const VIDEOS := [
 	# file name, text of the white box, and the area it fits into.
-	["subway_surfers", "Subway Surfers video", Rect2(508, 4, 128, 220)],
+	["subway_surfers", "Subway Surfers video", Rect2(508, 4, 128, 256)],
 	["slime", "Slime video", Rect2(208, 4, 224, 126)],
 ]
 

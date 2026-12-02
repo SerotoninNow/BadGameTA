@@ -4,7 +4,7 @@ extends Node
 
 signal triggered(button: BaseButton) ## emitted when a pop-up should appear.
 
-const CHANCE := 0.4
+const CHANCE := 0.3
 
 ## makes every press of this button roll for a pop-up.
 func watch(button: BaseButton) -> void:

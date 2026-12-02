@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://beqxmiq3qfjmm"]
 
 [ext_resource type="TileSet" uid="uid://cw6nxsa5xhl8d" path="res://tilesets/pixelinterior_LRK_v1.1/sorted/interior_tileset.tres" id="1_4r1su"]
-[ext_resource type="Script" uid="uid://dte41yq56gi4u" path="res://scenes/levels/level.gd" id="level"]
-[ext_resource type="Script" path="res://scripts/tile_door.gd" id="door"]
-[ext_resource type="PackedScene" uid="uid://dfxvfxqwdnh48" path="res://entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://udg3rw8oevhc" path="res://scripts/tile_door.gd" id="door"]
 [ext_resource type="PackedScene" path="res://entities/characters/grandma/grandma.tscn" id="grandma"]
+[ext_resource type="Script" uid="uid://dte41yq56gi4u" path="res://scenes/levels/level.gd" id="level"]
+[ext_resource type="PackedScene" uid="uid://dfxvfxqwdnh48" path="res://entities/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/quest/pie_quest.tscn" id="quest"]
-[ext_resource type="Texture2D" path="res://scenes/quest/assets/salt.png" id="salt"]
+[ext_resource type="Texture2D" uid="uid://ba8ostk6o7tfv" path="res://scenes/quest/assets/salt.png" id="salt"]
 
 [node name="KitchenV1" type="Node2D" unique_id=1788265678 groups=["level"]]
 y_sort_enabled = true
@@ -27,7 +27,7 @@ position = Vector2(4, 3)
 tile_map_data = PackedByteArray("AAAJAAUAEgAIAAsAAAAVAAoAEgAIAAsAAAA=")
 tile_set = ExtResource("1_4r1su")
 
-[node name="TileMapDoor" type="TileMapLayer" parent="TileMap"]
+[node name="TileMapDoor" type="TileMapLayer" parent="TileMap" unique_id=981338402]
 z_index = -2
 position = Vector2(4, 3)
 tile_set = ExtResource("1_4r1su")
@@ -47,22 +47,22 @@ position = Vector2(-132, 0)
 tile_map_data = PackedByteArray("AAAnAAYABwAdABYAAAAbAAUABwAPABYAAAAdAAUABwAPAB8AAAAfAAUABwAWABcAAAAhAAUABwAPAB8AAAAjAAUABwAPAB8AAAAlAAUABwAIABcAAAAlAAEACQAIABQAAAAjAAEACQABABQAAAAhAAEACQAdAA4AAAAfAAEACQABABQAAAAdAAEACQAIAA4AAAAZAAUABwABAB8AAAAXAAUACgABAAIAAAAKAAIABQABAAIAAAAdAAoADAABABMAAAAeAAoACwAPAAMAAAAeAAsADAAWAA0AAAAhAAoADAAdAA0AAAAQABAADQAWAAIAAAAMABIADQAIAAMAAAAKAAsADwAIAB0AAAANAAsADwAPAB0AAAAOAAsADwABAB0AAAAJABAADQAIAAgAAAAJABMAFAAPAAIAAAAnABMAFAAPAAIAAAAfAAkAFAAWAAIAAAA=")
 tile_set = ExtResource("1_4r1su")
 
-[node name="Salt" type="Sprite2D" parent="."]
+[node name="Salt" type="Sprite2D" parent="." unique_id=2019028599]
 texture_filter = 2
 position = Vector2(146, 74)
 scale = Vector2(0.333, 0.333)
 texture = ExtResource("salt")
 offset = Vector2(0, -30)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1521698023]
 position = Vector2(260, 164)
 
-[node name="Player" parent="." instance=ExtResource("player")]
+[node name="Player" parent="." unique_id=197306393 instance=ExtResource("player")]
 position = Vector2(180, 96)
 
-[node name="Grandma" parent="." instance=ExtResource("grandma")]
+[node name="Grandma" parent="." unique_id=92708183 instance=ExtResource("grandma")]
 position = Vector2(312, 168)
 
-[node name="PieQuest" parent="." node_paths=PackedStringArray("player", "grandma") instance=ExtResource("quest")]
+[node name="PieQuest" parent="." unique_id=689978331 node_paths=PackedStringArray("player", "grandma") instance=ExtResource("quest")]
 player = NodePath("../Player")
 grandma = NodePath("../Grandma")

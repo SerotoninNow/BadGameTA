@@ -36,9 +36,6 @@ func _on_continue_button_up() -> void:
 	var level_to_load = DataManager.get_file_data().game_data.level
 	SceneManager.swap_scenes(level_to_load, get_tree().root, self, Const.TRANSITION.FADE_TO_WHITE)
 
-func _on_settings_button_up() -> void:
-	Globals.open_settings_menu()
-
 func _on_credits_pressed() -> void:
 	var credits := CREDITS_SCREEN.instantiate()
 	credits.closed.connect(func():

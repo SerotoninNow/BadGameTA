@@ -5,9 +5,6 @@ extends Node
 
 var user_prefs: UserPrefs
 
-var settings_menu_scene: PackedScene = preload("res://scenes/menus/settings_menu.tscn")
-var settings_menu = null
-
 @warning_ignore("unused_signal")
 signal transfer_start
 @warning_ignore("unused_signal")
@@ -31,13 +28,6 @@ func get_selected_language() -> String:
 	if not s.is_empty():
 		return s
 	return Const.LANGUAGES[0]
-
-func open_settings_menu():
-	if not settings_menu:
-		settings_menu = settings_menu_scene.instantiate()
-		get_tree().root.add_child(settings_menu)
-	else:
-		push_warning('settings menu already exists in this scene')
 
 func get_player(id: int):
 	var players = get_players()

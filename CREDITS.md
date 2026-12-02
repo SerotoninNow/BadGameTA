@@ -17,6 +17,5 @@ All under the MIT License ([license file](LICENSE), and [Godot's](https://godote
 
 - **Godot Engine** by [Juan Linietsky, Ariel Manzur and contributors](https://godotengine.org)
 - **Godot 2D Top-Down Template** by [Stefano Mercadante](https://github.com/stesproject/godot-2d-topdown-template)
-- **Dialogue Manager** by [Nathan Hoad and contributors](https://github.com/nathanhoad/godot_dialogue_manager)
 - **Godot 4 Game Template** by [Peter DV (baconandgames)](https://github.com/baconandgames/godot4-game-template)
 - **TileBitTools** by dandeliondino

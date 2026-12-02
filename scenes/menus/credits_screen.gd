@@ -16,7 +16,6 @@ const CREDITS := [
 	["Code", [
 		["Godot Engine", "Juan Linietsky, Ariel Manzur and contributors", "https://godotengine.org/license"],
 		["Godot 2D Top-Down Template", "Stefano Mercadante", "https://github.com/stesproject/godot-2d-topdown-template"],
-		["Dialogue Manager", "Nathan Hoad and contributors", "https://github.com/nathanhoad/godot_dialogue_manager"],
 		["Godot 4 Game Template", "Peter DV (baconandgames)", "https://github.com/baconandgames/godot4-game-template"],
 		["TileBitTools", "dandeliondino", ""],
 	]],

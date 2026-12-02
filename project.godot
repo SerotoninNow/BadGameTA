@@ -18,7 +18,7 @@ config/name="Godot 2D Top-Down Template"
 config/version="1.9.7"
 run/main_scene="res://scenes/menus/start_screen.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://cvnvko43mnhfy"
+config/icon="res://icon.png"
 
 [autoload]
 
@@ -29,12 +29,6 @@ PopupTrigger="*res://scripts/autoloads/popup_trigger.gd"
 ConfirmBox="*res://scenes/popups/confirmation_box.tscn"
 AdPopup="*res://scenes/popups/ad_popup.tscn"
 Debugger="*res://scripts/autoloads/debugger.gd"
-DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
-
-[dialogue_manager]
-
-runtime/state_autoload_shortcuts=["Globals"]
-runtime/balloon_path="res://dialogues/balloons/dialogue_balloon.tscn"
 
 [display]
 
@@ -47,10 +41,6 @@ window/stretch/scale_mode="integer"
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [filesystem]
 
@@ -168,7 +158,6 @@ interact_click={
 [internationalization]
 
 locale/translations=PackedStringArray("res://local/translations.en.translation")
-locale/translations_pot_files=PackedStringArray("res://dialogues/start.dialogue", "res://dialogues/commons.dialogue")
 
 [layer_names]
 
